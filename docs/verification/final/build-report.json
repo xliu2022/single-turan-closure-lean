@@ -1,0 +1,1412 @@
+{
+  "run_utc": "20261128T014820Z",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "lake_manifest_sha256": "2cb104cb0ff979fb93cf9e7c7904a34b8b9ab4cbcff5fbb2e1f45f1bf760f67f",
+  "source_hashes": {
+    "SingleSpectrum.Analysis.FiniteBox": "caf3d4be7da23e2e28daebde41920ddfbe6f50b1c2fc3a2711173f26de5df2ff",
+    "SingleSpectrum.Analysis.FiniteCollision": "c6a46c1beafab343b1cd7ebde6a2ae0e05ce42b74717f750c7cf03b169de56cb",
+    "SingleSpectrum.Analysis.Simplex": "bd4f9d189762981ef5f89e9f8ccd766a7a978736be38a2090a2c1431ca7f81a7",
+    "SingleSpectrum.Combinatorics.Rectangle": "7bbc1102de92ce9932fed686858a2ed02065fee02490fe809c8f5a24e2fd511d",
+    "SingleSpectrum.CommonTactics": "26a11debcc49e7175dceba4864576c3a95a55eed1296fed35b2ca75fdfaa2f12",
+    "SingleSpectrum.Hypergraph.Basic": "743bd61d0a3710354beec131ce60b63c3a21452e8080d4ed3db9547403f3969c",
+    "SingleSpectrum.Hypergraph.Blowup": "c2dcb5d7af6057c3ef92a5fe1609aa974f964b2d10a82e6044840786d6d1b5ce",
+    "SingleSpectrum.Hypergraph.DenseProduct": "71a2b25daf6664ecc8131e75a27cc648af6805e7f7110ae3557b23f856b20c0a",
+    "SingleSpectrum.Hypergraph.Product": "2d376dd9fe525ec2995f9af672b568680e4bdbaa781767328fef232b4fad4b6b",
+    "SingleSpectrum.Lagrangian.Basic": "ade3863a4e2e019cb75eb3fc326957150db2064b68daad0dc54ec19c75156d09",
+    "SingleSpectrum.Lagrangian.DenseProduct": "d99f615f13d3ef97b447d9e8c88dfac1b5aff7fb6887fb43db74c54e7b0f9a21",
+    "SingleSpectrum.Lagrangian.Sampling": "c8919ba048ec4d8cfc7872c557dfc9e00d1c0b9839c24492a47821aa3af61b79",
+    "SingleSpectrum.Lagrangian.Support": "9de2fade1d86494651d6b452451349bb2b456f578a6819bf75dced0e922c4177",
+    "SingleSpectrum.Turan.AsymptoticNormalization": "bc0602820b2354b0b2e618314bda2aa3eebd2e0e0ab865521c26c2511572a5ac",
+    "SingleSpectrum.Turan.Basic": "e9524882de8ee59315b4d67bbca709e2f78971f45ca29b1e99e53330761d5cee",
+    "SingleSpectrum.Turan.Classes": "904dbb2d34559bf30aafac7b36031192a86dbef2013055e04d3a5e3670390dfd",
+    "SingleSpectrum.Turan.DensityBridge": "fc7dd53b3c2ee2a9a665743edcd2fbf92f3565bb7d36053b38e4633b9b651520",
+    "SingleSpectrum.Turan.HomDensity": "472ab4c6ba2f73dacaac0f8835edba6021190759b408705d152cb056cfb3c688",
+    "SingleSpectrum.Turan.HomSampling": "91d115abb00ce811223736d898affc76aaa71340474f95b327b4d52e1ec66cd7",
+    "SingleSpectrum.Turan.LagrangianLowerBound": "cc9ece3579f078abd892b27db34c82dd61d6497460af0a216d8607fc6562b6fe",
+    "SingleSpectrum.Turan.ProductCriterion": "6661aa68e67ec98423ba0d7a491d21575c33f37595dba7c2316cd93fd99271b9",
+    "SingleSpectrum.Turan.Spectrum": "01937aee4738769bea552d014305c704fe3d1e1232c9c10c16a8693c71e6bc76",
+    "SingleTuran.AlphaAnalysis": "747f9512e694579ef88a127bba09dbee0ce4d15c6b078a428f6798c68a17fc77",
+    "SingleTuran.AnchorIntervalAnalysis": "1170f91cce6d388bc2fe23d12afa3671f8e73c968bc73cafac6cae45f75e230c",
+    "SingleTuran.AnchorLagrangian": "ff349d046b482c2d56cddc2b1d14298aec86a8e90c9e4f84449f20fb54ad91cc",
+    "SingleTuran.BCPropagation": "439642c0a5f21ce2bfb7aa96edeb05104f359efe8a5b718b5cd67f9c8149fd88",
+    "SingleTuran.BinaryLabels": "95480c290629fbadee7ecc783d2b6d968ae5853034c0b8baa47ba8db0b7963a1",
+    "SingleTuran.BinomialOptimization": "9ff551c421dfa96bd52d42a38f4cf6ab7c1a67626609ab68c8de4f2942ede5bd",
+    "SingleTuran.BinomialPoisson": "2609b8ea742756bfc99d33f1a63cefdd00603507a37e556aa15243ad137e4791",
+    "SingleTuran.Collision": "9b51de4af46e47b9e21a1c8e8b745f898d4b828f1f0e0fea34c9aed58a4e215b",
+    "SingleTuran.CollisionClasses": "544b58ae05072cb1d2489f1788f26ed63653602a62672d29a0e47f147b824e75",
+    "SingleTuran.CollisionJoins": "cfcde9a55c5f67cf6d2174f59c4855680c442928719f341018ddb1b4cd4c35ba",
+    "SingleTuran.CollisionRelabel": "b2ddb96aefc6d768b4596e2b0488c7613056a65977d4c03e8aff8fd27397f82a",
+    "SingleTuran.CollisionSelection": "134c654227ee6a67601c5790405bcdff1bc66c6b7ccf6dbbac36db5416963108",
+    "SingleTuran.Cone": "83534a9c7c722d2ef3cfedfdc1059c1165d3b7ab203f99e284d74a1c202fd16a",
+    "SingleTuran.CoordinateRectangles": "468c3429d355f0c7de9ac30d9b56406cc6499c35db4777ddb411493698a18579",
+    "SingleTuran.CoordinateSwitch": "03b033852f754f8feae54216d459acb2187f598cd76ba6cc6c6d6ba34ca41a41",
+    "SingleTuran.CountProfiles": "d2333365d2fd125cd5464f4e2a2df80a39f1a4dd8f80fe93abb8a1747bbc6bd6",
+    "SingleTuran.CountSets": "8336cd7f2b972575bc34db2fbf9f8e1ad6a07b01eed0d8b0031359b3d5aab601",
+    "SingleTuran.Dominant": "2fee144f790353858eae0d496399183ca68cea9c6f1821d9a049951a8851c8f2",
+    "SingleTuran.DominantApproximation": "1c61c40ee59e0c8c48ea76c9caf694de29bbba2681b11f9bc96ad85fe1d11a7e",
+    "SingleTuran.DominantAverage": "5c7e99d727ead457e18cb2c78578f3d3c93daa42fe99cca77b819612289040f0",
+    "SingleTuran.DominantBCProfile": "c2b24b734659b1eb4f30c87d1d32f74f5dbb683b0ad0c8206f40bfda6e797868",
+    "SingleTuran.DominantClosure": "4eff9874147e0b63b4814ab1334158f5ce06e453206c1aa276f6f5f6bd2a5c5c",
+    "SingleTuran.DominantCounts": "076b24e13f3bc3fd5f10c82a43fd55b4d85e115d1bf477e2e42e6bb889d235df",
+    "SingleTuran.DominantEdgeAverage": "1a9113b98173d449d9019fdc18cc00adfd44895db4962aef9ae0e9928416f355",
+    "SingleTuran.DominantEvenProfile": "84271507e4b40b5d2aa9a3f5ee4929305c72aa6e72e7b9052219c15597aed474",
+    "SingleTuran.DominantExclusion": "424f3184c753cda7939242f94b2301fc8d10ddd02dcb546d7775549fbb5c75bc",
+    "SingleTuran.DominantNormalization": "fbc9027cc4b154fdcd617a97ffa26de45140cc1d3de223ca60384fed6221259d",
+    "SingleTuran.DominantPlacement": "4cf01924e7540d214a9ce6d9c6aff1291dd4c6dad27d8f14dd3aa9cb1be8191f",
+    "SingleTuran.DominantRestriction": "c0ccedb1e8cc653f4d0182d3586614efff37d9b1798cda60fe04054bbdf7ea6e",
+    "SingleTuran.DominantRoots": "aae5869d846c5af064711bf5b8db0f193abb5a1efa4fc4a58df537d92ad4070a",
+    "SingleTuran.DominantRows": "25881b6f1d26668aca69fd211948e45e8a16b9ad3598498f2a6076f3e506cd0c",
+    "SingleTuran.DominantSwitch": "f8acfb01f46b609510e4c847a42a06189252024298a47c4370e686bb0008fea0",
+    "SingleTuran.DominantTargetClass": "bcf08ce9118fe201b299da97fdb6fbab48539635a131f41a6bb6ecd9d04c8e06",
+    "SingleTuran.DominantTokens": "466f9c3073def77478134108220b4866e2e0bfcc52a299d8f9c7068af6da8cc1",
+    "SingleTuran.EndpointAMGM": "cc9de70d5a4f4dfb4eaf2b82247b1e7b8864ee59ce086355e31c07400d21caeb",
+    "SingleTuran.EndpointAdjacency": "f4fd2c99a5f28d4551ad87103e0ce860a9b6902f715f620f61ae2cf4973b4bcf",
+    "SingleTuran.EndpointAsymptoticScalars": "1362e3ed924d1c002ecd98148dd55a73aaed1280abcc8fbfaef0627d1fac264b",
+    "SingleTuran.EndpointAuxUniform": "a856aeb0303780aa76de4f54febc347cba7db30361151e9f1b89cb5b327c979e",
+    "SingleTuran.EndpointAuxiliaryMaximum": "97383c8fdc3ddaf79eca473e76b3334937fadcf33db82ff47130a680ab8013a3",
+    "SingleTuran.EndpointBlockMatrices": "356103cf718f8ddd3bf783f8ba849f7797cd4337255b18db999640b86e9a2e9d",
+    "SingleTuran.EndpointCF": "746b5901948dace0fdb82a18fb9ecd3f3c266538f933c0dee6b29880d3269504",
+    "SingleTuran.EndpointCFBounds": "33eb56da4cbfff7f84621e36e6eccc2317bc969364ceb39b0f775e30433b3f2c",
+    "SingleTuran.EndpointCFContinuity": "e234b574d01bc055cd0c6624c598a2cd89cfac9737bb914553fc9fefba01d709",
+    "SingleTuran.EndpointCFOverlap": "bd12fd0382482771a33b5c7ff074df1c4068542745553738b235b9977324ec08",
+    "SingleTuran.EndpointCaterpillar": "078be87b035d6d2b794330550437ddcf74c19e3ece4e3a8e53da817d03f4d3fd",
+    "SingleTuran.EndpointCoefficientAnalysis": "ca8bdf139e515d6e6096b9f8070baf4d44c9de64300b3838870ffeae6c2fae51",
+    "SingleTuran.EndpointCoefficientTopology": "d0fe7eec0156592555ec1cc04c969bc48bf85e059a3b6e3b9a600d42978ddc6b",
+    "SingleTuran.EndpointCoefficients": "a0e1e3fde36eb1ee51ad18be473c317daee2a07157a6b476f1fc16e42de48e15",
+    "SingleTuran.EndpointCompactMaximum": "fbaaf04f99825a85226edc5d52734507c6b1923bcc273dea55fcfc319fcac165",
+    "SingleTuran.EndpointConsequences": "c1b54aecbab1b89558166cf367942ba746ccb4273efe7a1175f19e59a7c1dc06",
+    "SingleTuran.EndpointConstants": "41652b242deb39c92e5e8276b6de1508cbaf314754bdeaeed5a0587cefbd21dc",
+    "SingleTuran.EndpointCoordinateRefinement": "3f5b343ee47d29bd334c13b2c72047c5037dc4a3773ad1f11754c9b68438b6f7",
+    "SingleTuran.EndpointCyclicProducts": "f41db1886bf14c849187c276d8a0c5b288321ca7caab06c5ec0c6af62a842a9b",
+    "SingleTuran.EndpointCyclicSequence": "66f5ab005fcf182c44c47f84cd2d9dca70637512830f5a8b04b15b4e19a75610",
+    "SingleTuran.EndpointCyclicStability": "98786a7c3e4a9070f3dc3d325329575de283da143f77d8c95319619af6099a7a",
+    "SingleTuran.EndpointCyclicVariance": "e6790b9d17ba38fbbd2ecf6775658aa1b19620c473e491faefa5549b9ca1c56c",
+    "SingleTuran.EndpointCyclicWeights": "92227e15e15fddb7f1b73cc174a19011b1689f03bf3c1b092e2403b716d88ddb",
+    "SingleTuran.EndpointDeficitRefinement": "97a9bf877679019bf41207f9c19f0eec197cef9378ea12c35732b8fbbf2bf14a",
+    "SingleTuran.EndpointGraphList": "c6dbb33fa785ce22aa38c8c8353c79d5b64ba478f72585c8a517ea23816c9f5e",
+    "SingleTuran.EndpointGraphs": "cb35f2e9325d5393aa6592be15b6a97f28af98c5c33838a506472f696077a80a",
+    "SingleTuran.EndpointGraphsBasic": "5b1a026c75689669edbbde3c55d65b43cf48ca77a167de34599ffc9f15e73072",
+    "SingleTuran.EndpointGraphsCollision": "246aa899840f110e6d93b26c44c3e19cb9fe4b7d22ab75f44581f11f679cc977",
+    "SingleTuran.EndpointGraphsGadgets": "32202e43af1364f05af6ddbe6ba7935a457452d14fec9eef26c49a65053a75c1",
+    "SingleTuran.EndpointGraphsRooted": "0c76ddeb2ae86345c7e232958c74f97fd30b46ac974d9b74e2a347c3932b8b08",
+    "SingleTuran.EndpointIntervalAssembly": "86ffa64ea5330f5428921b475296d4fbfde45e143095103250a71ec76697ce69",
+    "SingleTuran.EndpointLocalizationScalars": "abdd9d829737c53c42bd882565c994ada09b4c80707834e3ac0ae9cd9dfcbe2b",
+    "SingleTuran.EndpointNumerical": "68cbb0a2a90fbcb7bc6d01d17c3df83c899669d312bbb5d764c8c24aa2e6af4d",
+    "SingleTuran.EndpointOmega": "41c21736e1030dea75b9559c996cbe9cb4976711bf3e57995358e14c0e0c85c0",
+    "SingleTuran.EndpointOmegaGraphMaximum": "7ab256f076a33340bfa2de27373224117c2552d7cc95826247f0c52c5ae588bd",
+    "SingleTuran.EndpointOmegaPhi": "53e93b38c4c78e6d8b04cadf87b29450cf28b3df827de7a959a634ec4141bd27",
+    "SingleTuran.EndpointOmegaPoint": "1a83930e4e22ef5326fdaa8d432e2a70fd207023b93589b967e674e00e47652a",
+    "SingleTuran.EndpointOptimizer": "ca62b87ca41dc015b1c5a981fbe7ba25c3af65a5c1ef9bb2dfd71152e1506deb",
+    "SingleTuran.EndpointPairBlocks": "2ae73b5b651727689c7d2a78935a8033ccf3540472f7babcfccea9ad3c824cd3",
+    "SingleTuran.EndpointPairCap": "6c73a4d9db81c9d06c687d4af4549125e98bea17aba2ca61abdd9ffa794fd205",
+    "SingleTuran.EndpointPartiteUtilities": "0d9021a65be134b58a94745a985e130b28c608c591eb79994306792d125f2b97",
+    "SingleTuran.EndpointPhi": "6ce8bfb887ff8afce97b2f24cd7830500567754bef1d5d3f3b24356811643f7d",
+    "SingleTuran.EndpointPhiLimits": "fa18a524fd315bf2d9033ba96ac98ce926882a9d6199c2c45b4ea46196fb7f6e",
+    "SingleTuran.EndpointProductCaps": "828e73193157d09434ccba499dde75ec41d071533c1fd114b192f9db4e0c1000",
+    "SingleTuran.EndpointProductDeviation": "94c51b8add3d1e1fae284bd29fa5d8613dca132f6db4c1b6db654e6d7b420528",
+    "SingleTuran.EndpointProductEstimates": "92daa6287fbb37068c877584d393ac90b2cd60819cf3d0beece3b4131f485d8f",
+    "SingleTuran.EndpointPsi": "9b76d0b7829b14fb3f40bbfe45f1336571fa41f0374c969c2cf8a32745bcba3c",
+    "SingleTuran.EndpointQuadratic": "4b73bd82785245e2dbf0c09b69ad268dbc95d8da9e2393f1e250a95d467a48b4",
+    "SingleTuran.EndpointRealization": "8a763927d8f6fa254f86b8b24d58921f6c51603774aaa57d63d600ae45daa15e",
+    "SingleTuran.EndpointReserves": "1222c84cb74363ca95a1ad65489b17c06a8508ffad6e9ea23a7f3e6186b90ab9",
+    "SingleTuran.EndpointResolvent": "698b5b0a79f6a6b1c8326a7110c0c7ecc139f58252aa3e343b8fad1b5680328d",
+    "SingleTuran.EndpointRootColumn": "9bab4ed1fded522de3940e7bfa483d53bb0ef5e15b95d56dbe0630ef4505c618",
+    "SingleTuran.EndpointScalar": "aa16877eee7b081c22411fd7ad5c9bd03758185ccfd4b6dbf7309e2b70a77027",
+    "SingleTuran.EndpointSeed": "171cb4d3497e70e455f6ff85b915e8a0b1f2a80a391a1167b8d4ea60ac7a1b31",
+    "SingleTuran.EndpointSeedAssembly": "12dee82106bd10c6a21f6cc9b3c582599f136625d654ebbbe65ff5e50de02b5f",
+    "SingleTuran.EndpointSeedEstimates": "ec9fc138ad0393827b57e3170077419f3a69d6dd24b92493727d01a9c281569f",
+    "SingleTuran.EndpointSpineMatrix": "2e927ce5a87c7b4dfd0fb273f6b570bf019db91986d7a08f6f88d1d9457b3576",
+    "SingleTuran.EndpointSqrtBounds": "110e7e7a6756305f7880289f110d8c760e23e3fc158c044677fe2667cbfc6c5b",
+    "SingleTuran.EndpointStability": "ad703197609cd2d5a0bd0f1a2793c632ff232d91074d92d291e8aa01db1af974",
+    "SingleTuran.EndpointStationarity": "ebf5ebb7fbe1ff7519e59a966ab211a8072ea2421da5cfe3da11e4c37041ff99",
+    "SingleTuran.EndpointSymbolicCover": "94a79347e7abfd98cd8974d252ecbdf575d79e78e3db9c8097f9c77d38818695",
+    "SingleTuran.EndpointTenCaps": "b87ec69753f683b92254cb065142d842513bb90d32244bb7d1f92c0b00a458b3",
+    "SingleTuran.EndpointTenCollision": "1f9e9bf00afd599b3a5fea8540d4ba145e2e03960b4f4b1863f38b6a47b53408",
+    "SingleTuran.EndpointTenEstimates": "377468d3e1405fb5596651cef3222602f99ebc5769b0d0b1d66f1a1155ac4288",
+    "SingleTuran.EndpointTenEuler": "bedd0e5fdc4c249715bcb611491a805f01cb5be3ab50765853afbbb5c8573ea5",
+    "SingleTuran.EndpointTenGraph": "f53c97529ce516a34829412e4a8f20e6be31c9d463f94315125f5bf5c12c8805",
+    "SingleTuran.EndpointTenGroups": "2a41638d59c99e8d314eb960bb57ab6d46b58ff890ab624318ecfc48f2bd21d8",
+    "SingleTuran.EndpointTenLocalization": "bc16905052f88044a69f462d64fcf257abaaab9d46cdd37f9279ce45134de412",
+    "SingleTuran.EndpointTenNormalized": "7297180bbed9ca03f7e9a34cccc0d168c42d0cc88e2a36db4766c1b6b8168fa8",
+    "SingleTuran.EndpointTenTemplates": "e8e59742c3b3079967cc4afce08a40d2a4f61b3f1558e5a9d12a46ac93a54d6b",
+    "SingleTuran.EndpointTenTest": "90e55c12088def76d9a724198bd218c59c8873a6918ce988e3e7ef92c98437f4",
+    "SingleTuran.EndpointTenWeights": "339e114913e9b8242370d249052d163c105971a869bbf4a9cd250eb617bc9bca",
+    "SingleTuran.EndpointThreeCollision": "d8d2ed0262b778012ec95f42043b5ae137923ebd593290866fd8a3a06a57f72d",
+    "SingleTuran.EndpointThreeGraphs": "b06e8787a50035dfce78b69899b5b044d2057182c0b06f75e98a01b6c950d01c",
+    "SingleTuran.EndpointThreeMinimum": "506f032a2da2b3f558c4c24bf6977f5464413828778a6e9ade804562683346c9",
+    "SingleTuran.EndpointWeightedMaximum": "efeac2077bf29a3ee7a3974b89726f6c7339e93a89760f5f47bc301a0df1c9cc",
+    "SingleTuran.EndpointWeightedUpper": "46c21760214c1b6e29e4e18c1aac326ebce938e00ff42ded4ce8d425f6401e83",
+    "SingleTuran.FamilyDensity": "5be98ea68aa330290d06cf7dc63fae8f6ab206e67c41812680d0ceb005313af6",
+    "SingleTuran.FamilyDensityRealization": "f47638f345cfdb0b4f1061123052decb7ba7bbad554975f04497cd0fd592bb2a",
+    "SingleTuran.FamilyFromBC": "701b76457627a0034e14c58ab4d4f4c44d7db6cf2ced103c30a173533a807baf",
+    "SingleTuran.FinalTransfer": "fb009e982e35a251b86fa55b2ccce8120242159e8fbd55950640bd48b95d85df",
+    "SingleTuran.FinitePropagation": "6535c7ce1ac09104b6be79f6caeb48fd1b41ee765c56a7442131d3d2fb7c9c34",
+    "SingleTuran.FiniteThreshold": "2fe102ef05f5be135f180f08bd81c7038b142f0ae1bd68f5458f9a0743691866",
+    "SingleTuran.InitialAnchorClosure": "c79b5bf5d710b933aace0b545cb43b99791871bfe20b66dc2c6be60ebd46cc3d",
+    "SingleTuran.InitialAnchorExclusion": "33e92f05aa78998a63ee5e3c6b14534ff6873e5ad33784ade82a335914b3b3c5",
+    "SingleTuran.InitialAnchorTarget": "a2d2dcb19be688306a4e1612818ac0759e756c5992d4ee394d4e702a1fc1899c",
+    "SingleTuran.InitialGap": "46b7c265bb698f41bb518ec1aaf579e492d36a8358a531820c7c10d8e40312d3",
+    "SingleTuran.InitialInterval": "52433ea90eaa008fb4c2dca1535c77c0218f350df97d0506c2ae85daa08994e7",
+    "SingleTuran.InitialJoinBound": "b67cd6a8b3c138d7d316be5d3403cd27ac91c871b10cf23260601f2d09343db6",
+    "SingleTuran.InitialParts": "00ac764083d315111c686e0d4b32d3aece128f461ae0e59234a053ca30191b1f",
+    "SingleTuran.InternalProof": "28088550e77d8dbe8bc38075560d6b8aec128066c085036318edad4674983d58",
+    "SingleTuran.JoinClosures": "5aaf92e707ba5f2f55350be57721e3013e73b17a9c7ec544564d52010415c7b2",
+    "SingleTuran.JoinLagrangian": "15446991fbff3a4e1bdfa2f696e67dc4b1a3a6d99ebb88d20f3f28492eb26d1a",
+    "SingleTuran.JoinPolynomials": "dd062d03a13ef86a085626e2eb7f29d2e885d7731b05258c8f8280a4df7b1824",
+    "SingleTuran.LagrangianClosure": "b8b7de84161f73fd5279960a5ad163e49c01ffc2adf1a5fcd03db763403d3c3b",
+    "SingleTuran.LagrangianMesh": "2ee13da20ae9173321c1bb9b7fb29aec7cc8eb818dce6a67d0246ac970718255",
+    "SingleTuran.Main": "c8f29d59a0cb9bffd1317d1f32e6a4cf4c754e70f4c087ae1c89eb3ff5bb3a15",
+    "SingleTuran.MainStatement": "bae87576074447c7982f1a099c1adaf9fad289b300fcc29ff501eeb3ac2221df",
+    "SingleTuran.MultiplicativeMesh": "4fc4006a631d9e1fdda6b186265731fe3f39905fa832d9e8ec22fbf01ad9919e",
+    "SingleTuran.OrderedEdges": "eef7f0c4e655b13d9e536d55f94d6499e5f5fb718aa923ddf4ae63bb03eb6d64",
+    "SingleTuran.OrdinaryTransfer": "02c4a4ed6430611f1357528b1f240df97cccd52edb79279d1105057886d96b29",
+    "SingleTuran.OrdinaryTransferDeletion": "82427599f359d75c1674a3bb9d571dc5fb36eb07d39a821d55e0238539ce8450",
+    "SingleTuran.OrdinaryTransferLower": "86918f2e749810a91260fbfa1414bd301d2e4bc4c18c8e1bc98119962fa79502",
+    "SingleTuran.OrdinaryTransferScalars": "7acf520885952fc35df6442c3a324dbb06877a4b20bbe750d47854356a258db9",
+    "SingleTuran.OrdinaryTransferUpper": "25cb3ad8716319ed3c80b559b2aa0cf6b811b85c6e326560a24e445daf9a09ce",
+    "SingleTuran.OrdinaryTreeConstruction": "edd50e7967edf9ab1895dc21c7b239ac4a4b74c1e052078cc5914f623fc2a37a",
+    "SingleTuran.OrdinaryTreeHom": "fb0a1a79203b781df5d4d17676b5fc9cb333d36fe65d23d70c83b099b9a4c5b9",
+    "SingleTuran.PoissonProfile": "659b0da2842f1cb410a2dfb22e5cd4c8b21ae84a612e18f651223a2569ea1814",
+    "SingleTuran.PoissonProfileChoice": "77d48aad73fc7fdd10393c79885f397cd734c6912ccff43b14017a8d695567d3",
+    "SingleTuran.PoissonResidues": "64c17bec2eb269cabd39bbd36cd658b851878d5797bb686c403c4c08811b3690",
+    "SingleTuran.PoissonThreshold": "be0a6f7882ae9ac5c85456087eb471afa2c3fdb87bd07ce37e65effbf9cf744f",
+    "SingleTuran.ProductBounds": "915e7f0ed0d74c8b88ce529fe32f6827ff246d7ec61bc5e406620da7aa1e2c6e",
+    "SingleTuran.ProductWeights": "b05336a4a5f2a10d27f01c3d64c931334674c44d8b1c866f53456ce94af2d912",
+    "SingleTuran.Profile": "ca0e9872174f4ac6768aba3f79ee2d8c6e6d9fc47e041c0d763c9a8afb8b76ca",
+    "SingleTuran.ProfileBounds": "278c0ffc5a924a29382dcb6a71bf0ea7a4f21b1c563bd317d849ffcae1f44599",
+    "SingleTuran.ProfileIntervals": "f088b9f94e6bc25cea5744524b6876c443b7174acb4bb368e77783579d1efed9",
+    "SingleTuran.SeedWidening": "85dbd4be45d94162f85a01473fdbfa1fce3885028886382b69c89cc2e9bf28c0",
+    "SingleTuran.Separation": "6963f0b3430932e8c4f6fef2b463f4fc0079ef9ecc7bc099bb20feba0f20bb42",
+    "SingleTuran.SumJoins": "11b485e005d83fda1a70bddadc1668279a934308e9674b46f17def8802955234",
+    "SingleTuran.TargetSupremum": "fdba912d9704d2543f5a115cc2ee6631b7c839781b85cbe2f7ca23401cbf370c",
+    "SingleTuran.TargetTrace": "577525172e7d4b1a30b32a8a217dcfca2edb50941ac579682144eaee31864965",
+    "SingleTuran.ThetaAnalysis": "5f6b2d0488dcb692d18c9c42b8a5f51c8c3ab036d7da837508ab707ae540f64d",
+    "SingleTuran.ThetaBounds": "321bb04a07a1446b3dccb9cc8580c4025c1da2959ef30716e45f6dfb1911af88",
+    "SingleTuran.ThetaCollision": "02fd056e8f2a846c3aedb476151ee71f04bc6255fbf8bc2601fa4a12e5a37526",
+    "SingleTuran.ThetaConstruction": "99d5bd85c768ddd2873d976c1f7611066f03a42c9db804c01ee944460bf4e817",
+    "SingleTuran.TraceTransport": "375da8f5dc53653708c3aabfa0edb71baaa4f7db597333ab13c9d2f4005c3ca1",
+    "SingleTuran.TransferAnalysis": "3f8e830453f2b160ec5a6d6da61c7fcd2a1a47c26916a38028ab96177787ec77",
+    "SingleTuran.TransferAsymptotics": "72643011f4184279739aedfb096d63e882668a37c915e98bb1d6c2d6f0a31ed6",
+    "SingleTuran.TwoPartTargets": "93bfaae29e17d5e96b138e511e54db9496f02c7ea46c0ab39441740a312fcea7",
+    "SingleTuran.ZeroTwo": "17a24940e085c0867f483ed27e6e5ab2fe7e5bd3413d0b6fef0c656856ff973a",
+    "SingleTuran": "f11a8408b711a4812520c7a02bc73fb4678b6ef56335bcd498ec82409f3ffde8",
+    "Solution": "4656d24a777852749ed856c79d5fef4312ed24008bce61171a5b73e9466f7792"
+  },
+  "selected_roots": null,
+  "modules_not_reachable_from_aggregate": [],
+  "project_objects_rebuilt_from_source": true,
+  "modules": [
+    {
+      "module": "SingleSpectrum.Analysis.FiniteBox",
+      "exit_code": 0,
+      "elapsed_seconds": 1.484,
+      "source_sha256": "caf3d4be7da23e2e28daebde41920ddfbe6f50b1c2fc3a2711173f26de5df2ff"
+    },
+    {
+      "module": "SingleSpectrum.Analysis.FiniteCollision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.199,
+      "source_sha256": "c6a46c1beafab343b1cd7ebde6a2ae0e05ce42b74717f750c7cf03b169de56cb"
+    },
+    {
+      "module": "SingleSpectrum.CommonTactics",
+      "exit_code": 0,
+      "elapsed_seconds": 0.93,
+      "source_sha256": "26a11debcc49e7175dceba4864576c3a95a55eed1296fed35b2ca75fdfaa2f12"
+    },
+    {
+      "module": "SingleSpectrum.Analysis.Simplex",
+      "exit_code": 0,
+      "elapsed_seconds": 1.324,
+      "source_sha256": "bd4f9d189762981ef5f89e9f8ccd766a7a978736be38a2090a2c1431ca7f81a7"
+    },
+    {
+      "module": "SingleSpectrum.Combinatorics.Rectangle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.946,
+      "source_sha256": "7bbc1102de92ce9932fed686858a2ed02065fee02490fe809c8f5a24e2fd511d"
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Basic",
+      "exit_code": 0,
+      "elapsed_seconds": 1.169,
+      "source_sha256": "743bd61d0a3710354beec131ce60b63c3a21452e8080d4ed3db9547403f3969c"
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Blowup",
+      "exit_code": 0,
+      "elapsed_seconds": 1.108,
+      "source_sha256": "c2dcb5d7af6057c3ef92a5fe1609aa974f964b2d10a82e6044840786d6d1b5ce"
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Product",
+      "exit_code": 0,
+      "elapsed_seconds": 1.2,
+      "source_sha256": "2d376dd9fe525ec2995f9af672b568680e4bdbaa781767328fef232b4fad4b6b"
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.DenseProduct",
+      "exit_code": 0,
+      "elapsed_seconds": 0.991,
+      "source_sha256": "71a2b25daf6664ecc8131e75a27cc648af6805e7f7110ae3557b23f856b20c0a"
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Basic",
+      "exit_code": 0,
+      "elapsed_seconds": 1.785,
+      "source_sha256": "ade3863a4e2e019cb75eb3fc326957150db2064b68daad0dc54ec19c75156d09"
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Support",
+      "exit_code": 0,
+      "elapsed_seconds": 1.483,
+      "source_sha256": "9de2fade1d86494651d6b452451349bb2b456f578a6819bf75dced0e922c4177"
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Sampling",
+      "exit_code": 0,
+      "elapsed_seconds": 1.49,
+      "source_sha256": "c8919ba048ec4d8cfc7872c557dfc9e00d1c0b9839c24492a47821aa3af61b79"
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.DenseProduct",
+      "exit_code": 0,
+      "elapsed_seconds": 1.324,
+      "source_sha256": "d99f615f13d3ef97b447d9e8c88dfac1b5aff7fb6887fb43db74c54e7b0f9a21"
+    },
+    {
+      "module": "SingleSpectrum.Turan.Basic",
+      "exit_code": 0,
+      "elapsed_seconds": 1.593,
+      "source_sha256": "e9524882de8ee59315b4d67bbca709e2f78971f45ca29b1e99e53330761d5cee"
+    },
+    {
+      "module": "SingleSpectrum.Turan.AsymptoticNormalization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.271,
+      "source_sha256": "bc0602820b2354b0b2e618314bda2aa3eebd2e0e0ab865521c26c2511572a5ac"
+    },
+    {
+      "module": "SingleSpectrum.Turan.LagrangianLowerBound",
+      "exit_code": 0,
+      "elapsed_seconds": 1.267,
+      "source_sha256": "cc9ece3579f078abd892b27db34c82dd61d6497460af0a216d8607fc6562b6fe"
+    },
+    {
+      "module": "SingleSpectrum.Turan.Classes",
+      "exit_code": 0,
+      "elapsed_seconds": 1.265,
+      "source_sha256": "904dbb2d34559bf30aafac7b36031192a86dbef2013055e04d3a5e3670390dfd"
+    },
+    {
+      "module": "SingleSpectrum.Turan.HomDensity",
+      "exit_code": 0,
+      "elapsed_seconds": 1.377,
+      "source_sha256": "472ab4c6ba2f73dacaac0f8835edba6021190759b408705d152cb056cfb3c688"
+    },
+    {
+      "module": "SingleSpectrum.Turan.HomSampling",
+      "exit_code": 0,
+      "elapsed_seconds": 1.38,
+      "source_sha256": "91d115abb00ce811223736d898affc76aaa71340474f95b327b4d52e1ec66cd7"
+    },
+    {
+      "module": "SingleSpectrum.Turan.DensityBridge",
+      "exit_code": 0,
+      "elapsed_seconds": 1.223,
+      "source_sha256": "fc7dd53b3c2ee2a9a665743edcd2fbf92f3565bb7d36053b38e4633b9b651520"
+    },
+    {
+      "module": "SingleSpectrum.Turan.Spectrum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.159,
+      "source_sha256": "01937aee4738769bea552d014305c704fe3d1e1232c9c10c16a8693c71e6bc76"
+    },
+    {
+      "module": "SingleSpectrum.Turan.ProductCriterion",
+      "exit_code": 0,
+      "elapsed_seconds": 1.418,
+      "source_sha256": "6661aa68e67ec98423ba0d7a491d21575c33f37595dba7c2316cd93fd99271b9"
+    },
+    {
+      "module": "SingleTuran.InitialGap",
+      "exit_code": 0,
+      "elapsed_seconds": 1.321,
+      "source_sha256": "46b7c265bb698f41bb518ec1aaf579e492d36a8358a531820c7c10d8e40312d3"
+    },
+    {
+      "module": "SingleTuran.TransferAnalysis",
+      "exit_code": 0,
+      "elapsed_seconds": 1.663,
+      "source_sha256": "3f8e830453f2b160ec5a6d6da61c7fcd2a1a47c26916a38028ab96177787ec77"
+    },
+    {
+      "module": "SingleTuran.ThetaAnalysis",
+      "exit_code": 0,
+      "elapsed_seconds": 1.713,
+      "source_sha256": "5f6b2d0488dcb692d18c9c42b8a5f51c8c3ab036d7da837508ab707ae540f64d"
+    },
+    {
+      "module": "SingleTuran.ThetaBounds",
+      "exit_code": 0,
+      "elapsed_seconds": 1.655,
+      "source_sha256": "321bb04a07a1446b3dccb9cc8580c4025c1da2959ef30716e45f6dfb1911af88"
+    },
+    {
+      "module": "SingleTuran.AlphaAnalysis",
+      "exit_code": 0,
+      "elapsed_seconds": 1.319,
+      "source_sha256": "747f9512e694579ef88a127bba09dbee0ce4d15c6b078a428f6798c68a17fc77"
+    },
+    {
+      "module": "SingleTuran.AnchorIntervalAnalysis",
+      "exit_code": 0,
+      "elapsed_seconds": 1.377,
+      "source_sha256": "1170f91cce6d388bc2fe23d12afa3671f8e73c968bc73cafac6cae45f75e230c"
+    },
+    {
+      "module": "SingleTuran.CollisionSelection",
+      "exit_code": 0,
+      "elapsed_seconds": 1.108,
+      "source_sha256": "134c654227ee6a67601c5790405bcdff1bc66c6b7ccf6dbbac36db5416963108"
+    },
+    {
+      "module": "SingleTuran.Collision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.097,
+      "source_sha256": "9b51de4af46e47b9e21a1c8e8b745f898d4b828f1f0e0fea34c9aed58a4e215b"
+    },
+    {
+      "module": "SingleTuran.CollisionRelabel",
+      "exit_code": 0,
+      "elapsed_seconds": 1.216,
+      "source_sha256": "b2ddb96aefc6d768b4596e2b0488c7613056a65977d4c03e8aff8fd27397f82a"
+    },
+    {
+      "module": "SingleTuran.JoinPolynomials",
+      "exit_code": 0,
+      "elapsed_seconds": 1.432,
+      "source_sha256": "dd062d03a13ef86a085626e2eb7f29d2e885d7731b05258c8f8280a4df7b1824"
+    },
+    {
+      "module": "SingleTuran.SumJoins",
+      "exit_code": 0,
+      "elapsed_seconds": 1.329,
+      "source_sha256": "11b485e005d83fda1a70bddadc1668279a934308e9674b46f17def8802955234"
+    },
+    {
+      "module": "SingleTuran.CollisionJoins",
+      "exit_code": 0,
+      "elapsed_seconds": 1.319,
+      "source_sha256": "cfcde9a55c5f67cf6d2174f59c4855680c442928719f341018ddb1b4cd4c35ba"
+    },
+    {
+      "module": "SingleTuran.Profile",
+      "exit_code": 0,
+      "elapsed_seconds": 1.212,
+      "source_sha256": "ca0e9872174f4ac6768aba3f79ee2d8c6e6d9fc47e041c0d763c9a8afb8b76ca"
+    },
+    {
+      "module": "SingleTuran.PoissonProfile",
+      "exit_code": 0,
+      "elapsed_seconds": 1.312,
+      "source_sha256": "659b0da2842f1cb410a2dfb22e5cd4c8b21ae84a612e18f651223a2569ea1814"
+    },
+    {
+      "module": "SingleTuran.BinomialPoisson",
+      "exit_code": 0,
+      "elapsed_seconds": 2.073,
+      "source_sha256": "2609b8ea742756bfc99d33f1a63cefdd00603507a37e556aa15243ad137e4791"
+    },
+    {
+      "module": "SingleTuran.BinomialOptimization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.543,
+      "source_sha256": "9ff551c421dfa96bd52d42a38f4cf6ab7c1a67626609ab68c8de4f2942ede5bd"
+    },
+    {
+      "module": "SingleTuran.JoinLagrangian",
+      "exit_code": 0,
+      "elapsed_seconds": 1.545,
+      "source_sha256": "15446991fbff3a4e1bdfa2f696e67dc4b1a3a6d99ebb88d20f3f28492eb26d1a"
+    },
+    {
+      "module": "SingleTuran.AnchorLagrangian",
+      "exit_code": 0,
+      "elapsed_seconds": 1.479,
+      "source_sha256": "ff349d046b482c2d56cddc2b1d14298aec86a8e90c9e4f84449f20fb54ad91cc"
+    },
+    {
+      "module": "SingleTuran.Cone",
+      "exit_code": 0,
+      "elapsed_seconds": 1.272,
+      "source_sha256": "83534a9c7c722d2ef3cfedfdc1059c1165d3b7ab203f99e284d74a1c202fd16a"
+    },
+    {
+      "module": "SingleTuran.ThetaConstruction",
+      "exit_code": 0,
+      "elapsed_seconds": 1.432,
+      "source_sha256": "99d5bd85c768ddd2873d976c1f7611066f03a42c9db804c01ee944460bf4e817"
+    },
+    {
+      "module": "SingleTuran.ThetaCollision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.546,
+      "source_sha256": "02fd056e8f2a846c3aedb476151ee71f04bc6255fbf8bc2601fa4a12e5a37526"
+    },
+    {
+      "module": "SingleTuran.CollisionClasses",
+      "exit_code": 0,
+      "elapsed_seconds": 1.257,
+      "source_sha256": "544b58ae05072cb1d2489f1788f26ed63653602a62672d29a0e47f147b824e75"
+    },
+    {
+      "module": "SingleTuran.FinitePropagation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.537,
+      "source_sha256": "6535c7ce1ac09104b6be79f6caeb48fd1b41ee765c56a7442131d3d2fb7c9c34"
+    },
+    {
+      "module": "SingleTuran.MultiplicativeMesh",
+      "exit_code": 0,
+      "elapsed_seconds": 1.592,
+      "source_sha256": "4fc4006a631d9e1fdda6b186265731fe3f39905fa832d9e8ec22fbf01ad9919e"
+    },
+    {
+      "module": "SingleTuran.CountProfiles",
+      "exit_code": 0,
+      "elapsed_seconds": 1.434,
+      "source_sha256": "d2333365d2fd125cd5464f4e2a2df80a39f1a4dd8f80fe93abb8a1747bbc6bd6"
+    },
+    {
+      "module": "SingleTuran.TwoPartTargets",
+      "exit_code": 0,
+      "elapsed_seconds": 1.543,
+      "source_sha256": "93bfaae29e17d5e96b138e511e54db9496f02c7ea46c0ab39441740a312fcea7"
+    },
+    {
+      "module": "SingleTuran.ProductWeights",
+      "exit_code": 0,
+      "elapsed_seconds": 1.326,
+      "source_sha256": "b05336a4a5f2a10d27f01c3d64c931334674c44d8b1c866f53456ce94af2d912"
+    },
+    {
+      "module": "SingleTuran.TargetSupremum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.389,
+      "source_sha256": "fdba912d9704d2543f5a115cc2ee6631b7c839781b85cbe2f7ca23401cbf370c"
+    },
+    {
+      "module": "SingleTuran.LagrangianClosure",
+      "exit_code": 0,
+      "elapsed_seconds": 1.321,
+      "source_sha256": "b8b7de84161f73fd5279960a5ad163e49c01ffc2adf1a5fcd03db763403d3c3b"
+    },
+    {
+      "module": "SingleTuran.LagrangianMesh",
+      "exit_code": 0,
+      "elapsed_seconds": 1.276,
+      "source_sha256": "2ee13da20ae9173321c1bb9b7fb29aec7cc8eb818dce6a67d0246ac970718255"
+    },
+    {
+      "module": "SingleTuran.BCPropagation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.44,
+      "source_sha256": "439642c0a5f21ce2bfb7aa96edeb05104f359efe8a5b718b5cd67f9c8149fd88"
+    },
+    {
+      "module": "SingleTuran.OrderedEdges",
+      "exit_code": 0,
+      "elapsed_seconds": 1.048,
+      "source_sha256": "eef7f0c4e655b13d9e536d55f94d6499e5f5fb718aa923ddf4ae63bb03eb6d64"
+    },
+    {
+      "module": "SingleTuran.CoordinateRectangles",
+      "exit_code": 0,
+      "elapsed_seconds": 1.052,
+      "source_sha256": "468c3429d355f0c7de9ac30d9b56406cc6499c35db4777ddb411493698a18579"
+    },
+    {
+      "module": "SingleTuran.CoordinateSwitch",
+      "exit_code": 0,
+      "elapsed_seconds": 0.942,
+      "source_sha256": "03b033852f754f8feae54216d459acb2187f598cd76ba6cc6c6d6ba34ca41a41"
+    },
+    {
+      "module": "SingleTuran.BinaryLabels",
+      "exit_code": 0,
+      "elapsed_seconds": 1.054,
+      "source_sha256": "95480c290629fbadee7ecc783d2b6d968ae5853034c0b8baa47ba8db0b7963a1"
+    },
+    {
+      "module": "SingleTuran.CountSets",
+      "exit_code": 0,
+      "elapsed_seconds": 1.261,
+      "source_sha256": "8336cd7f2b972575bc34db2fbf9f8e1ad6a07b01eed0d8b0031359b3d5aab601"
+    },
+    {
+      "module": "SingleTuran.DominantCounts",
+      "exit_code": 0,
+      "elapsed_seconds": 1.049,
+      "source_sha256": "076b24e13f3bc3fd5f10c82a43fd55b4d85e115d1bf477e2e42e6bb889d235df"
+    },
+    {
+      "module": "SingleTuran.DominantAverage",
+      "exit_code": 0,
+      "elapsed_seconds": 1.336,
+      "source_sha256": "5c7e99d727ead457e18cb2c78578f3d3c93daa42fe99cca77b819612289040f0"
+    },
+    {
+      "module": "SingleTuran.DominantEdgeAverage",
+      "exit_code": 0,
+      "elapsed_seconds": 1.046,
+      "source_sha256": "1a9113b98173d449d9019fdc18cc00adfd44895db4962aef9ae0e9928416f355"
+    },
+    {
+      "module": "SingleTuran.ProductBounds",
+      "exit_code": 0,
+      "elapsed_seconds": 1.318,
+      "source_sha256": "915e7f0ed0d74c8b88ce529fe32f6827ff246d7ec61bc5e406620da7aa1e2c6e"
+    },
+    {
+      "module": "SingleTuran.DominantNormalization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.218,
+      "source_sha256": "fbc9027cc4b154fdcd617a97ffa26de45140cc1d3de223ca60384fed6221259d"
+    },
+    {
+      "module": "SingleTuran.DominantRows",
+      "exit_code": 0,
+      "elapsed_seconds": 0.946,
+      "source_sha256": "25881b6f1d26668aca69fd211948e45e8a16b9ad3598498f2a6076f3e506cd0c"
+    },
+    {
+      "module": "SingleTuran.DominantSwitch",
+      "exit_code": 0,
+      "elapsed_seconds": 1.054,
+      "source_sha256": "f8acfb01f46b609510e4c847a42a06189252024298a47c4370e686bb0008fea0"
+    },
+    {
+      "module": "SingleTuran.DominantTokens",
+      "exit_code": 0,
+      "elapsed_seconds": 1.004,
+      "source_sha256": "466f9c3073def77478134108220b4866e2e0bfcc52a299d8f9c7068af6da8cc1"
+    },
+    {
+      "module": "SingleTuran.DominantPlacement",
+      "exit_code": 0,
+      "elapsed_seconds": 1.054,
+      "source_sha256": "4cf01924e7540d214a9ce6d9c6aff1291dd4c6dad27d8f14dd3aa9cb1be8191f"
+    },
+    {
+      "module": "SingleTuran.Dominant",
+      "exit_code": 0,
+      "elapsed_seconds": 1.115,
+      "source_sha256": "2fee144f790353858eae0d496399183ca68cea9c6f1821d9a049951a8851c8f2"
+    },
+    {
+      "module": "SingleTuran.DominantRoots",
+      "exit_code": 0,
+      "elapsed_seconds": 1.367,
+      "source_sha256": "aae5869d846c5af064711bf5b8db0f193abb5a1efa4fc4a58df537d92ad4070a"
+    },
+    {
+      "module": "SingleTuran.ZeroTwo",
+      "exit_code": 0,
+      "elapsed_seconds": 1.353,
+      "source_sha256": "17a24940e085c0867f483ed27e6e5ab2fe7e5bd3413d0b6fef0c656856ff973a"
+    },
+    {
+      "module": "SingleTuran.DominantRestriction",
+      "exit_code": 0,
+      "elapsed_seconds": 1.596,
+      "source_sha256": "c0ccedb1e8cc653f4d0182d3586614efff37d9b1798cda60fe04054bbdf7ea6e"
+    },
+    {
+      "module": "SingleTuran.DominantExclusion",
+      "exit_code": 0,
+      "elapsed_seconds": 1.385,
+      "source_sha256": "424f3184c753cda7939242f94b2301fc8d10ddd02dcb546d7775549fbb5c75bc"
+    },
+    {
+      "module": "SingleTuran.TraceTransport",
+      "exit_code": 0,
+      "elapsed_seconds": 1.381,
+      "source_sha256": "375da8f5dc53653708c3aabfa0edb71baaa4f7db597333ab13c9d2f4005c3ca1"
+    },
+    {
+      "module": "SingleTuran.TargetTrace",
+      "exit_code": 0,
+      "elapsed_seconds": 1.266,
+      "source_sha256": "577525172e7d4b1a30b32a8a217dcfca2edb50941ac579682144eaee31864965"
+    },
+    {
+      "module": "SingleTuran.DominantEvenProfile",
+      "exit_code": 0,
+      "elapsed_seconds": 1.219,
+      "source_sha256": "84271507e4b40b5d2aa9a3f5ee4929305c72aa6e72e7b9052219c15597aed474"
+    },
+    {
+      "module": "SingleTuran.ProfileBounds",
+      "exit_code": 0,
+      "elapsed_seconds": 1.154,
+      "source_sha256": "278c0ffc5a924a29382dcb6a71bf0ea7a4f21b1c563bd317d849ffcae1f44599"
+    },
+    {
+      "module": "SingleTuran.Separation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.266,
+      "source_sha256": "6963f0b3430932e8c4f6fef2b463f4fc0079ef9ecc7bc099bb20feba0f20bb42"
+    },
+    {
+      "module": "SingleTuran.DominantTargetClass",
+      "exit_code": 0,
+      "elapsed_seconds": 1.316,
+      "source_sha256": "bcf08ce9118fe201b299da97fdb6fbab48539635a131f41a6bb6ecd9d04c8e06"
+    },
+    {
+      "module": "SingleTuran.DominantClosure",
+      "exit_code": 0,
+      "elapsed_seconds": 1.319,
+      "source_sha256": "4eff9874147e0b63b4814ab1334158f5ce06e453206c1aa276f6f5f6bd2a5c5c"
+    },
+    {
+      "module": "SingleTuran.DominantApproximation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.202,
+      "source_sha256": "1c61c40ee59e0c8c48ea76c9caf694de29bbba2681b11f9bc96ad85fe1d11a7e"
+    },
+    {
+      "module": "SingleTuran.DominantBCProfile",
+      "exit_code": 0,
+      "elapsed_seconds": 1.327,
+      "source_sha256": "c2b24b734659b1eb4f30c87d1d32f74f5dbb683b0ad0c8206f40bfda6e797868"
+    },
+    {
+      "module": "SingleTuran.EndpointAMGM",
+      "exit_code": 0,
+      "elapsed_seconds": 1.311,
+      "source_sha256": "cc9de70d5a4f4dfb4eaf2b82247b1e7b8864ee59ce086355e31c07400d21caeb"
+    },
+    {
+      "module": "SingleTuran.EndpointQuadratic",
+      "exit_code": 0,
+      "elapsed_seconds": 1.321,
+      "source_sha256": "4b73bd82785245e2dbf0c09b69ad268dbc95d8da9e2393f1e250a95d467a48b4"
+    },
+    {
+      "module": "SingleTuran.EndpointAdjacency",
+      "exit_code": 0,
+      "elapsed_seconds": 1.319,
+      "source_sha256": "f4fd2c99a5f28d4551ad87103e0ce860a9b6902f715f620f61ae2cf4973b4bcf"
+    },
+    {
+      "module": "SingleTuran.EndpointNumerical",
+      "exit_code": 0,
+      "elapsed_seconds": 1.657,
+      "source_sha256": "68cbb0a2a90fbcb7bc6d01d17c3df83c899669d312bbb5d764c8c24aa2e6af4d"
+    },
+    {
+      "module": "SingleTuran.EndpointLocalizationScalars",
+      "exit_code": 0,
+      "elapsed_seconds": 1.967,
+      "source_sha256": "abdd9d829737c53c42bd882565c994ada09b4c80707834e3ac0ae9cd9dfcbe2b"
+    },
+    {
+      "module": "SingleTuran.EndpointProductEstimates",
+      "exit_code": 0,
+      "elapsed_seconds": 1.32,
+      "source_sha256": "92daa6287fbb37068c877584d393ac90b2cd60819cf3d0beece3b4131f485d8f"
+    },
+    {
+      "module": "SingleTuran.EndpointAsymptoticScalars",
+      "exit_code": 0,
+      "elapsed_seconds": 1.754,
+      "source_sha256": "1362e3ed924d1c002ecd98148dd55a73aaed1280abcc8fbfaef0627d1fac264b"
+    },
+    {
+      "module": "SingleTuran.EndpointScalar",
+      "exit_code": 0,
+      "elapsed_seconds": 2.458,
+      "source_sha256": "aa16877eee7b081c22411fd7ad5c9bd03758185ccfd4b6dbf7309e2b70a77027"
+    },
+    {
+      "module": "SingleTuran.EndpointCyclicWeights",
+      "exit_code": 0,
+      "elapsed_seconds": 1.271,
+      "source_sha256": "92227e15e15fddb7f1b73cc174a19011b1689f03bf3c1b092e2403b716d88ddb"
+    },
+    {
+      "module": "SingleTuran.EndpointAuxUniform",
+      "exit_code": 0,
+      "elapsed_seconds": 1.058,
+      "source_sha256": "a856aeb0303780aa76de4f54febc347cba7db30361151e9f1b89cb5b327c979e"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphsBasic",
+      "exit_code": 0,
+      "elapsed_seconds": 1.333,
+      "source_sha256": "5b1a026c75689669edbbde3c55d65b43cf48ca77a167de34599ffc9f15e73072"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphsGadgets",
+      "exit_code": 0,
+      "elapsed_seconds": 1.381,
+      "source_sha256": "32202e43af1364f05af6ddbe6ba7935a457452d14fec9eef26c49a65053a75c1"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphsRooted",
+      "exit_code": 0,
+      "elapsed_seconds": 1.26,
+      "source_sha256": "0c76ddeb2ae86345c7e232958c74f97fd30b46ac974d9b74e2a347c3932b8b08"
+    },
+    {
+      "module": "SingleTuran.EndpointStability",
+      "exit_code": 0,
+      "elapsed_seconds": 2.615,
+      "source_sha256": "ad703197609cd2d5a0bd0f1a2793c632ff232d91074d92d291e8aa01db1af974"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphs",
+      "exit_code": 0,
+      "elapsed_seconds": 1.375,
+      "source_sha256": "cb35f2e9325d5393aa6592be15b6a97f28af98c5c33838a506472f696077a80a"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphsCollision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.753,
+      "source_sha256": "246aa899840f110e6d93b26c44c3e19cb9fe4b7d22ab75f44581f11f679cc977"
+    },
+    {
+      "module": "SingleTuran.EndpointConstants",
+      "exit_code": 0,
+      "elapsed_seconds": 0.946,
+      "source_sha256": "41652b242deb39c92e5e8276b6de1508cbaf314754bdeaeed5a0587cefbd21dc"
+    },
+    {
+      "module": "SingleTuran.EndpointCFBounds",
+      "exit_code": 0,
+      "elapsed_seconds": 1.494,
+      "source_sha256": "33eb56da4cbfff7f84621e36e6eccc2317bc969364ceb39b0f775e30433b3f2c"
+    },
+    {
+      "module": "SingleTuran.EndpointBlockMatrices",
+      "exit_code": 0,
+      "elapsed_seconds": 1.328,
+      "source_sha256": "356103cf718f8ddd3bf783f8ba849f7797cd4337255b18db999640b86e9a2e9d"
+    },
+    {
+      "module": "SingleTuran.EndpointCF",
+      "exit_code": 0,
+      "elapsed_seconds": 1.329,
+      "source_sha256": "746b5901948dace0fdb82a18fb9ecd3f3c266538f933c0dee6b29880d3269504"
+    },
+    {
+      "module": "SingleTuran.EndpointSpineMatrix",
+      "exit_code": 0,
+      "elapsed_seconds": 1.434,
+      "source_sha256": "2e927ce5a87c7b4dfd0fb273f6b570bf019db91986d7a08f6f88d1d9457b3576"
+    },
+    {
+      "module": "SingleTuran.EndpointCaterpillar",
+      "exit_code": 0,
+      "elapsed_seconds": 1.371,
+      "source_sha256": "078be87b035d6d2b794330550437ddcf74c19e3ece4e3a8e53da817d03f4d3fd"
+    },
+    {
+      "module": "SingleTuran.EndpointResolvent",
+      "exit_code": 0,
+      "elapsed_seconds": 1.431,
+      "source_sha256": "698b5b0a79f6a6b1c8326a7110c0c7ecc139f58252aa3e343b8fad1b5680328d"
+    },
+    {
+      "module": "SingleTuran.EndpointRootColumn",
+      "exit_code": 0,
+      "elapsed_seconds": 1.435,
+      "source_sha256": "9bab4ed1fded522de3940e7bfa483d53bb0ef5e15b95d56dbe0630ef4505c618"
+    },
+    {
+      "module": "SingleTuran.EndpointReserves",
+      "exit_code": 0,
+      "elapsed_seconds": 1.434,
+      "source_sha256": "1222c84cb74363ca95a1ad65489b17c06a8508ffad6e9ea23a7f3e6186b90ab9"
+    },
+    {
+      "module": "SingleTuran.EndpointRealization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.208,
+      "source_sha256": "8a763927d8f6fa254f86b8b24d58921f6c51603774aaa57d63d600ae45daa15e"
+    },
+    {
+      "module": "SingleTuran.EndpointSqrtBounds",
+      "exit_code": 0,
+      "elapsed_seconds": 1.16,
+      "source_sha256": "110e7e7a6756305f7880289f110d8c760e23e3fc158c044677fe2667cbfc6c5b"
+    },
+    {
+      "module": "SingleTuran.EndpointWeightedUpper",
+      "exit_code": 0,
+      "elapsed_seconds": 1.597,
+      "source_sha256": "46c21760214c1b6e29e4e18c1aac326ebce938e00ff42ded4ce8d425f6401e83"
+    },
+    {
+      "module": "SingleTuran.EndpointWeightedMaximum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.323,
+      "source_sha256": "efeac2077bf29a3ee7a3974b89726f6c7339e93a89760f5f47bc301a0df1c9cc"
+    },
+    {
+      "module": "SingleTuran.EndpointOptimizer",
+      "exit_code": 0,
+      "elapsed_seconds": 1.431,
+      "source_sha256": "ca62b87ca41dc015b1c5a981fbe7ba25c3af65a5c1ef9bb2dfd71152e1506deb"
+    },
+    {
+      "module": "SingleTuran.EndpointCoefficients",
+      "exit_code": 0,
+      "elapsed_seconds": 1.544,
+      "source_sha256": "a0e1e3fde36eb1ee51ad18be473c317daee2a07157a6b476f1fc16e42de48e15"
+    },
+    {
+      "module": "SingleTuran.EndpointGraphList",
+      "exit_code": 0,
+      "elapsed_seconds": 1.371,
+      "source_sha256": "c6dbb33fa785ce22aa38c8c8353c79d5b64ba478f72585c8a517ea23816c9f5e"
+    },
+    {
+      "module": "SingleTuran.EndpointAuxiliaryMaximum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.488,
+      "source_sha256": "97383c8fdc3ddaf79eca473e76b3334937fadcf33db82ff47130a680ab8013a3"
+    },
+    {
+      "module": "SingleTuran.EndpointCFContinuity",
+      "exit_code": 0,
+      "elapsed_seconds": 1.329,
+      "source_sha256": "e234b574d01bc055cd0c6624c598a2cd89cfac9737bb914553fc9fefba01d709"
+    },
+    {
+      "module": "SingleTuran.EndpointCFOverlap",
+      "exit_code": 0,
+      "elapsed_seconds": 1.431,
+      "source_sha256": "bd12fd0382482771a33b5c7ff074df1c4068542745553738b235b9977324ec08"
+    },
+    {
+      "module": "SingleTuran.EndpointCompactMaximum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.15,
+      "source_sha256": "fbaaf04f99825a85226edc5d52734507c6b1923bcc273dea55fcfc319fcac165"
+    },
+    {
+      "module": "SingleTuran.EndpointPsi",
+      "exit_code": 0,
+      "elapsed_seconds": 1.369,
+      "source_sha256": "9b76d0b7829b14fb3f40bbfe45f1336571fa41f0374c969c2cf8a32745bcba3c"
+    },
+    {
+      "module": "SingleTuran.EndpointSymbolicCover",
+      "exit_code": 0,
+      "elapsed_seconds": 1.333,
+      "source_sha256": "94a79347e7abfd98cd8974d252ecbdf575d79e78e3db9c8097f9c77d38818695"
+    },
+    {
+      "module": "SingleTuran.EndpointPhi",
+      "exit_code": 0,
+      "elapsed_seconds": 1.323,
+      "source_sha256": "6ce8bfb887ff8afce97b2f24cd7830500567754bef1d5d3f3b24356811643f7d"
+    },
+    {
+      "module": "SingleTuran.EndpointCoefficientTopology",
+      "exit_code": 0,
+      "elapsed_seconds": 1.377,
+      "source_sha256": "d0fe7eec0156592555ec1cc04c969bc48bf85e059a3b6e3b9a600d42978ddc6b"
+    },
+    {
+      "module": "SingleTuran.EndpointCoefficientAnalysis",
+      "exit_code": 0,
+      "elapsed_seconds": 1.43,
+      "source_sha256": "ca8bdf139e515d6e6096b9f8070baf4d44c9de64300b3838870ffeae6c2fae51"
+    },
+    {
+      "module": "SingleTuran.EndpointCyclicSequence",
+      "exit_code": 0,
+      "elapsed_seconds": 1.323,
+      "source_sha256": "66f5ab005fcf182c44c47f84cd2d9dca70637512830f5a8b04b15b4e19a75610"
+    },
+    {
+      "module": "SingleTuran.EndpointCyclicStability",
+      "exit_code": 0,
+      "elapsed_seconds": 1.642,
+      "source_sha256": "98786a7c3e4a9070f3dc3d325329575de283da143f77d8c95319619af6099a7a"
+    },
+    {
+      "module": "SingleTuran.EndpointCyclicProducts",
+      "exit_code": 0,
+      "elapsed_seconds": 4.449,
+      "source_sha256": "f41db1886bf14c849187c276d8a0c5b288321ca7caab06c5ec0c6af62a842a9b"
+    },
+    {
+      "module": "SingleTuran.EndpointOmega",
+      "exit_code": 0,
+      "elapsed_seconds": 1.474,
+      "source_sha256": "41c21736e1030dea75b9559c996cbe9cb4976711bf3e57995358e14c0e0c85c0"
+    },
+    {
+      "module": "SingleTuran.EndpointOmegaPoint",
+      "exit_code": 0,
+      "elapsed_seconds": 1.483,
+      "source_sha256": "1a83930e4e22ef5326fdaa8d432e2a70fd207023b93589b967e674e00e47652a"
+    },
+    {
+      "module": "SingleTuran.EndpointIntervalAssembly",
+      "exit_code": 0,
+      "elapsed_seconds": 1.273,
+      "source_sha256": "86ffa64ea5330f5428921b475296d4fbfde45e143095103250a71ec76697ce69"
+    },
+    {
+      "module": "SingleTuran.EndpointPhiLimits",
+      "exit_code": 0,
+      "elapsed_seconds": 1.215,
+      "source_sha256": "fa18a524fd315bf2d9033ba96ac98ce926882a9d6199c2c45b4ea46196fb7f6e"
+    },
+    {
+      "module": "SingleTuran.EndpointOmegaPhi",
+      "exit_code": 0,
+      "elapsed_seconds": 1.323,
+      "source_sha256": "53e93b38c4c78e6d8b04cadf87b29450cf28b3df827de7a959a634ec4141bd27"
+    },
+    {
+      "module": "SingleTuran.EndpointPartiteUtilities",
+      "exit_code": 0,
+      "elapsed_seconds": 1.267,
+      "source_sha256": "0d9021a65be134b58a94745a985e130b28c608c591eb79994306792d125f2b97"
+    },
+    {
+      "module": "SingleTuran.EndpointThreeGraphs",
+      "exit_code": 0,
+      "elapsed_seconds": 1.324,
+      "source_sha256": "b06e8787a50035dfce78b69899b5b044d2057182c0b06f75e98a01b6c950d01c"
+    },
+    {
+      "module": "SingleTuran.EndpointThreeCollision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.759,
+      "source_sha256": "d8d2ed0262b778012ec95f42043b5ae137923ebd593290866fd8a3a06a57f72d"
+    },
+    {
+      "module": "SingleTuran.InitialJoinBound",
+      "exit_code": 0,
+      "elapsed_seconds": 1.644,
+      "source_sha256": "b67cd6a8b3c138d7d316be5d3403cd27ac91c871b10cf23260601f2d09343db6"
+    },
+    {
+      "module": "SingleTuran.EndpointPairBlocks",
+      "exit_code": 0,
+      "elapsed_seconds": 1.486,
+      "source_sha256": "2ae73b5b651727689c7d2a78935a8033ccf3540472f7babcfccea9ad3c824cd3"
+    },
+    {
+      "module": "SingleTuran.EndpointTenGraph",
+      "exit_code": 0,
+      "elapsed_seconds": 1.646,
+      "source_sha256": "f53c97529ce516a34829412e4a8f20e6be31c9d463f94315125f5bf5c12c8805"
+    },
+    {
+      "module": "SingleTuran.EndpointThreeMinimum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.324,
+      "source_sha256": "506f032a2da2b3f558c4c24bf6977f5464413828778a6e9ade804562683346c9"
+    },
+    {
+      "module": "SingleTuran.EndpointTenWeights",
+      "exit_code": 0,
+      "elapsed_seconds": 1.65,
+      "source_sha256": "339e114913e9b8242370d249052d163c105971a869bbf4a9cd250eb617bc9bca"
+    },
+    {
+      "module": "SingleTuran.EndpointOmegaGraphMaximum",
+      "exit_code": 0,
+      "elapsed_seconds": 1.54,
+      "source_sha256": "7ab256f076a33340bfa2de27373224117c2552d7cc95826247f0c52c5ae588bd"
+    },
+    {
+      "module": "SingleTuran.EndpointTenCollision",
+      "exit_code": 0,
+      "elapsed_seconds": 1.532,
+      "source_sha256": "1f9e9bf00afd599b3a5fea8540d4ba145e2e03960b4f4b1863f38b6a47b53408"
+    },
+    {
+      "module": "SingleTuran.EndpointTenGroups",
+      "exit_code": 0,
+      "elapsed_seconds": 1.598,
+      "source_sha256": "2a41638d59c99e8d314eb960bb57ab6d46b58ff890ab624318ecfc48f2bd21d8"
+    },
+    {
+      "module": "SingleTuran.EndpointTenTemplates",
+      "exit_code": 0,
+      "elapsed_seconds": 1.436,
+      "source_sha256": "e8e59742c3b3079967cc4afce08a40d2a4f61b3f1558e5a9d12a46ac93a54d6b"
+    },
+    {
+      "module": "SingleTuran.JoinClosures",
+      "exit_code": 0,
+      "elapsed_seconds": 1.596,
+      "source_sha256": "5aaf92e707ba5f2f55350be57721e3013e73b17a9c7ec544564d52010415c7b2"
+    },
+    {
+      "module": "SingleTuran.SeedWidening",
+      "exit_code": 0,
+      "elapsed_seconds": 1.481,
+      "source_sha256": "85dbd4be45d94162f85a01473fdbfa1fce3885028886382b69c89cc2e9bf28c0"
+    },
+    {
+      "module": "SingleTuran.EndpointSeedAssembly",
+      "exit_code": 0,
+      "elapsed_seconds": 1.644,
+      "source_sha256": "12dee82106bd10c6a21f6cc9b3c582599f136625d654ebbbe65ff5e50de02b5f"
+    },
+    {
+      "module": "SingleTuran.EndpointStationarity",
+      "exit_code": 0,
+      "elapsed_seconds": 1.426,
+      "source_sha256": "ebf5ebb7fbe1ff7519e59a966ab211a8072ea2421da5cfe3da11e4c37041ff99"
+    },
+    {
+      "module": "SingleTuran.EndpointTenEuler",
+      "exit_code": 0,
+      "elapsed_seconds": 1.756,
+      "source_sha256": "bedd0e5fdc4c249715bcb611491a805f01cb5be3ab50765853afbbb5c8573ea5"
+    },
+    {
+      "module": "SingleTuran.EndpointTenCaps",
+      "exit_code": 0,
+      "elapsed_seconds": 19.416,
+      "source_sha256": "b87ec69753f683b92254cb065142d842513bb90d32244bb7d1f92c0b00a458b3"
+    },
+    {
+      "module": "SingleTuran.EndpointTenLocalization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.647,
+      "source_sha256": "bc16905052f88044a69f462d64fcf257abaaab9d46cdd37f9279ce45134de412"
+    },
+    {
+      "module": "SingleTuran.EndpointCyclicVariance",
+      "exit_code": 0,
+      "elapsed_seconds": 1.325,
+      "source_sha256": "e6790b9d17ba38fbbd2ecf6775658aa1b19620c473e491faefa5549b9ca1c56c"
+    },
+    {
+      "module": "SingleTuran.EndpointProductDeviation",
+      "exit_code": 0,
+      "elapsed_seconds": 1.697,
+      "source_sha256": "94c51b8add3d1e1fae284bd29fa5d8613dca132f6db4c1b6db654e6d7b420528"
+    },
+    {
+      "module": "SingleTuran.EndpointTenNormalized",
+      "exit_code": 0,
+      "elapsed_seconds": 1.594,
+      "source_sha256": "7297180bbed9ca03f7e9a34cccc0d168c42d0cc88e2a36db4766c1b6b8168fa8"
+    },
+    {
+      "module": "SingleTuran.EndpointProductCaps",
+      "exit_code": 0,
+      "elapsed_seconds": 1.987,
+      "source_sha256": "828e73193157d09434ccba499dde75ec41d071533c1fd114b192f9db4e0c1000"
+    },
+    {
+      "module": "SingleTuran.EndpointPairCap",
+      "exit_code": 0,
+      "elapsed_seconds": 1.541,
+      "source_sha256": "6c73a4d9db81c9d06c687d4af4549125e98bea17aba2ca61abdd9ffa794fd205"
+    },
+    {
+      "module": "SingleTuran.EndpointDeficitRefinement",
+      "exit_code": 0,
+      "elapsed_seconds": 1.376,
+      "source_sha256": "97a9bf877679019bf41207f9c19f0eec197cef9378ea12c35732b8fbbf2bf14a"
+    },
+    {
+      "module": "SingleTuran.EndpointCoordinateRefinement",
+      "exit_code": 0,
+      "elapsed_seconds": 1.263,
+      "source_sha256": "3f5b343ee47d29bd334c13b2c72047c5037dc4a3773ad1f11754c9b68438b6f7"
+    },
+    {
+      "module": "SingleTuran.EndpointTenEstimates",
+      "exit_code": 0,
+      "elapsed_seconds": 2.301,
+      "source_sha256": "377468d3e1405fb5596651cef3222602f99ebc5769b0d0b1d66f1a1155ac4288"
+    },
+    {
+      "module": "SingleTuran.EndpointTenTest",
+      "exit_code": 0,
+      "elapsed_seconds": 1.966,
+      "source_sha256": "90e55c12088def76d9a724198bd218c59c8873a6918ce988e3e7ef92c98437f4"
+    },
+    {
+      "module": "SingleTuran.EndpointSeedEstimates",
+      "exit_code": 0,
+      "elapsed_seconds": 1.661,
+      "source_sha256": "ec9fc138ad0393827b57e3170077419f3a69d6dd24b92493727d01a9c281569f"
+    },
+    {
+      "module": "SingleTuran.EndpointSeed",
+      "exit_code": 0,
+      "elapsed_seconds": 1.434,
+      "source_sha256": "171cb4d3497e70e455f6ff85b915e8a0b1f2a80a391a1167b8d4ea60ac7a1b31"
+    },
+    {
+      "module": "SingleTuran.InitialParts",
+      "exit_code": 0,
+      "elapsed_seconds": 1.203,
+      "source_sha256": "00ac764083d315111c686e0d4b32d3aece128f461ae0e59234a053ca30191b1f"
+    },
+    {
+      "module": "SingleTuran.InitialAnchorTarget",
+      "exit_code": 0,
+      "elapsed_seconds": 1.587,
+      "source_sha256": "a2d2dcb19be688306a4e1612818ac0759e756c5992d4ee394d4e702a1fc1899c"
+    },
+    {
+      "module": "SingleTuran.InitialAnchorExclusion",
+      "exit_code": 0,
+      "elapsed_seconds": 1.652,
+      "source_sha256": "33e92f05aa78998a63ee5e3c6b14534ff6873e5ad33784ade82a335914b3b3c5"
+    },
+    {
+      "module": "SingleTuran.InitialAnchorClosure",
+      "exit_code": 0,
+      "elapsed_seconds": 1.491,
+      "source_sha256": "c79b5bf5d710b933aace0b545cb43b99791871bfe20b66dc2c6be60ebd46cc3d"
+    },
+    {
+      "module": "SingleTuran.InitialInterval",
+      "exit_code": 0,
+      "elapsed_seconds": 1.384,
+      "source_sha256": "52433ea90eaa008fb4c2dca1535c77c0218f350df97d0506c2ae85daa08994e7"
+    },
+    {
+      "module": "SingleTuran.PoissonResidues",
+      "exit_code": 0,
+      "elapsed_seconds": 2.151,
+      "source_sha256": "64c17bec2eb269cabd39bbd36cd658b851878d5797bb686c403c4c08811b3690"
+    },
+    {
+      "module": "SingleTuran.PoissonProfileChoice",
+      "exit_code": 0,
+      "elapsed_seconds": 2.074,
+      "source_sha256": "77d48aad73fc7fdd10393c79885f397cd734c6912ccff43b14017a8d695567d3"
+    },
+    {
+      "module": "SingleTuran.PoissonThreshold",
+      "exit_code": 0,
+      "elapsed_seconds": 1.483,
+      "source_sha256": "be0a6f7882ae9ac5c85456087eb471afa2c3fdb87bd07ce37e65effbf9cf744f"
+    },
+    {
+      "module": "SingleTuran.FiniteThreshold",
+      "exit_code": 0,
+      "elapsed_seconds": 1.696,
+      "source_sha256": "2fe102ef05f5be135f180f08bd81c7038b142f0ae1bd68f5458f9a0743691866"
+    },
+    {
+      "module": "SingleTuran.ProfileIntervals",
+      "exit_code": 0,
+      "elapsed_seconds": 1.924,
+      "source_sha256": "f088b9f94e6bc25cea5744524b6876c443b7174acb4bb368e77783579d1efed9"
+    },
+    {
+      "module": "SingleTuran.FamilyDensity",
+      "exit_code": 0,
+      "elapsed_seconds": 1.483,
+      "source_sha256": "5be98ea68aa330290d06cf7dc63fae8f6ab206e67c41812680d0ceb005313af6"
+    },
+    {
+      "module": "SingleTuran.FamilyDensityRealization",
+      "exit_code": 0,
+      "elapsed_seconds": 1.264,
+      "source_sha256": "f47638f345cfdb0b4f1061123052decb7ba7bbad554975f04497cd0fd592bb2a"
+    },
+    {
+      "module": "SingleTuran.MainStatement",
+      "exit_code": 0,
+      "elapsed_seconds": 1.221,
+      "source_sha256": "bae87576074447c7982f1a099c1adaf9fad289b300fcc29ff501eeb3ac2221df"
+    },
+    {
+      "module": "SingleTuran.TransferAsymptotics",
+      "exit_code": 0,
+      "elapsed_seconds": 1.439,
+      "source_sha256": "72643011f4184279739aedfb096d63e882668a37c915e98bb1d6c2d6f0a31ed6"
+    },
+    {
+      "module": "SingleTuran.FinalTransfer",
+      "exit_code": 0,
+      "elapsed_seconds": 1.372,
+      "source_sha256": "fb009e982e35a251b86fa55b2ccce8120242159e8fbd55950640bd48b95d85df"
+    },
+    {
+      "module": "SingleTuran.InternalProof",
+      "exit_code": 0,
+      "elapsed_seconds": 1.542,
+      "source_sha256": "28088550e77d8dbe8bc38075560d6b8aec128066c085036318edad4674983d58"
+    },
+    {
+      "module": "SingleTuran.FamilyFromBC",
+      "exit_code": 0,
+      "elapsed_seconds": 1.26,
+      "source_sha256": "701b76457627a0034e14c58ab4d4f4c44d7db6cf2ced103c30a173533a807baf"
+    },
+    {
+      "module": "SingleTuran.EndpointConsequences",
+      "exit_code": 0,
+      "elapsed_seconds": 1.541,
+      "source_sha256": "c1b54aecbab1b89558166cf367942ba746ccb4273efe7a1175f19e59a7c1dc06"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTreeConstruction",
+      "exit_code": 0,
+      "elapsed_seconds": 1.383,
+      "source_sha256": "edd50e7967edf9ab1895dc21c7b239ac4a4b74c1e052078cc5914f623fc2a37a"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTreeHom",
+      "exit_code": 0,
+      "elapsed_seconds": 1.334,
+      "source_sha256": "fb0a1a79203b781df5d4d17676b5fc9cb333d36fe65d23d70c83b099b9a4c5b9"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTransferDeletion",
+      "exit_code": 0,
+      "elapsed_seconds": 1.316,
+      "source_sha256": "82427599f359d75c1674a3bb9d571dc5fb36eb07d39a821d55e0238539ce8450"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTransferUpper",
+      "exit_code": 0,
+      "elapsed_seconds": 1.276,
+      "source_sha256": "25cb3ad8716319ed3c80b559b2aa0cf6b811b85c6e326560a24e445daf9a09ce"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTransferScalars",
+      "exit_code": 0,
+      "elapsed_seconds": 3.501,
+      "source_sha256": "7acf520885952fc35df6442c3a324dbb06877a4b20bbe750d47854356a258db9"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTransferLower",
+      "exit_code": 0,
+      "elapsed_seconds": 1.266,
+      "source_sha256": "86918f2e749810a91260fbfa1414bd301d2e4bc4c18c8e1bc98119962fa79502"
+    },
+    {
+      "module": "SingleTuran.OrdinaryTransfer",
+      "exit_code": 0,
+      "elapsed_seconds": 1.383,
+      "source_sha256": "02c4a4ed6430611f1357528b1f240df97cccd52edb79279d1105057886d96b29"
+    },
+    {
+      "module": "SingleTuran.Main",
+      "exit_code": 0,
+      "elapsed_seconds": 1.598,
+      "source_sha256": "c8f29d59a0cb9bffd1317d1f32e6a4cf4c754e70f4c087ae1c89eb3ff5bb3a15"
+    },
+    {
+      "module": "SingleTuran",
+      "exit_code": 0,
+      "elapsed_seconds": 1.534,
+      "source_sha256": "f11a8408b711a4812520c7a02bc73fb4678b6ef56335bcd498ec82409f3ffde8"
+    },
+    {
+      "module": "Solution",
+      "exit_code": 0,
+      "elapsed_seconds": 1.599,
+      "source_sha256": "4656d24a777852749ed856c79d5fef4312ed24008bce61171a5b73e9466f7792"
+    }
+  ],
+  "status": "passed",
+  "main_theorem_checked": true,
+  "complete_formalization": true,
+  "runtime_pins": {
+    "expected_toolchain": "leanprover/lean4:v4.35.0-rc2",
+    "actual_lean_version": "Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)",
+    "lean_version_matches": true,
+    "dependencies": [
+      {
+        "package": "mathlib",
+        "expected_revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "actual_revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "plausible",
+        "expected_revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "actual_revision": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "LeanSearchClient",
+        "expected_revision": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "actual_revision": "95e037bfdc31d3916ac615446847fb01960e2719",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "importGraph",
+        "expected_revision": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "actual_revision": "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "proofwidgets",
+        "expected_revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "actual_revision": "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "aesop",
+        "expected_revision": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "actual_revision": "75d936c7af167cc93fac0d31237682fc2204591d",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "Qq",
+        "expected_revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "actual_revision": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "batteries",
+        "expected_revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "actual_revision": "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      },
+      {
+        "package": "Cli",
+        "expected_revision": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "actual_revision": "2842b9871b04862f944c032e34052cb9448ccb71",
+        "revision_matches": true,
+        "tracked_source_clean": true
+      }
+    ],
+    "passed": true
+  },
+  "axiom_audit_exit_code": 0,
+  "audited_project_declarations": 3868,
+  "main_acceptance_exit_code": 0,
+  "source_hashes_unchanged": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "note": "The unconditional main theorem has the exact target type; all project sources and declaration axioms passed."
+}

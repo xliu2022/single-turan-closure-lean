@@ -1,0 +1,34 @@
+{
+  "validated_at_utc": "2026-11-27T09:00:39.770251+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 16,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "All five current source snapshots compiled against development project objects. Parent owns independent fresh-source rebuild.",
+  "mathematical_scope": "Li--Liu--Mubayi Lemma 2.4 and Claim 2.6: exact auxiliary cubic decompositions, cyclic-sequence stability, uniform coordinate bounds in the small-deficit case, large/small/unconditional sums of paired four-coordinate products, and simultaneous cubic maximizers.",
+  "explicit_hypotheses": [
+    "Finite cyclic permutation for small-deficit coordinate bounds",
+    "Nonnegative auxiliary weights",
+    "Nonempty index type when dividing by its cardinality",
+    "Pair-selection embedding q : J \u00d7 Bool \u21aa I",
+    "Consecutive-pair condition q(j,true) = sigma(q(j,false)) for large-deficit and unconditional sums"
+  ],
+  "not_assumed": [
+    "Cyclic sequence stability",
+    "Small-deficit coordinate bounds",
+    "Claim 2.6",
+    "EndpointSeed"
+  ],
+  "sha256": {
+    "SingleTuran/EndpointCyclicWeights.lean": "10cafdb8f6194d793872675df049cc5d86320c6c4624c2d2eed36e9e532c01c6",
+    "SingleTuran/EndpointCyclicSequence.lean": "5d7787f33c079e3ad9a476dc574b4ce1fabf6a9dc67a3f06acc95ec20959e32a",
+    "SingleTuran/EndpointCyclicStability.lean": "d46e58275554c158149be9a1f672c406ca81d0249e678953a2e434ab5f3443e4",
+    "SingleTuran/EndpointCyclicProducts.lean": "b82d590de96c0d87b6df609fae4b8fefb1587bc172d1b213d984841b29554a3f",
+    "SingleTuran/EndpointAuxUniform.lean": "8bba7bd76abe1cca3f3bde02f361ac9d48b36cc0bf67155b9ac5f5e7b7385980"
+  }
+}

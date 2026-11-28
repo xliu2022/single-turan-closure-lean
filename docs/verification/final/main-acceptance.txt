@@ -1,0 +1,4 @@
+'SingleTuran.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Registry.closure_single_eq_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Registry.full_interval_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Registry.approximation_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]

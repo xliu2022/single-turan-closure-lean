@@ -1,0 +1,18 @@
+'SingleTuran.Endpoint.finite_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.finite_variance_center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.rho_deviation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.uniformDeviation_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.four_product_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.relative_coordinates_le_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.relative_coordinates_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.pairProduct_relative_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.pairDeviationSum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.pairDeviationSum_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.weighted_pairProducts_le_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.weighted_pairProducts_le_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

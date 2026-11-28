@@ -1,0 +1,148 @@
+{
+  "review_scope": "Independent source-level semantic review against paper/main.tex, including the new explicit finite proof of OrdinaryTransfer.",
+  "reviewer": "lean_foundations",
+  "conclusion": "No quantifier, ordinary-copy convention, normalization, bounded-collision witness, or ordinary-transfer semantic mismatch found.",
+  "findings": [
+    {
+      "topic": "Main theorem quantifiers",
+      "source": "SingleTuran/MainStatement.lean",
+      "declaration": "MainTheoremStatement",
+      "finding": "Existential R precedes every r; eventual equality closure(single ordinary spectrum)=arbitrary-family ordinary spectrum={0} union [alpha r,1]. This combines the paper main theorem and interval corollary. Naturals 0,1 are harmless because the proof selects R at least 3."
+    },
+    {
+      "topic": "Ordinary forbidden copies",
+      "source": "SingleSpectrum/Turan/Basic.lean",
+      "declaration": "RGraph.Free / extremalDensity / turanDensity",
+      "finding": "Free means absence of a globally injective edge-preserving embedding, with no nonedge reflection. Density is the genuine finite extremal edge count divided by choose(n,r); the infimum definition is connected to the ordinary limit by a proved convergence theorem. Hom-freeness is used only via the separately proved density-Lagrangian bridge."
+    },
+    {
+      "topic": "Single finite graph spectrum",
+      "source": "SingleSpectrum/Turan/Spectrum.lean",
+      "declaration": "singleTuranSpectrum / closedSingleTuranSpectrum",
+      "finding": "All finite vertex orders are encoded using Fin n. Each forbidden graph must have an edge. Isolated vertices remain part of its vertex type. Equivalence invariance is proved, so this encoding loses no finite graph type."
+    },
+    {
+      "topic": "Arbitrary families",
+      "source": "SingleTuran/FamilyDensity.lean",
+      "declaration": "FiniteForbidden / Family / familyTuranSpectrum",
+      "finding": "A family is an arbitrary Set of finite edge-containing graphs, not merely a finite family. Family-free uses ordinary embeddings for every member. Empty family density 1 and singleton agreement are proved."
+    },
+    {
+      "topic": "Normalization",
+      "source": "SingleSpectrum/Lagrangian/Basic.lean; SingleTuran/InitialGap.lean",
+      "declaration": "RGraph.polynomial / lagrangian / alpha",
+      "finding": "Weights are nonnegative and sum to one; polynomial is r! times the sum of edge products. alpha r is r!/(r^r), and the exact single-edge value is proved."
+    },
+    {
+      "topic": "Bounded collision",
+      "source": "SingleTuran/Collision.lean",
+      "declaration": "CollisionData",
+      "finding": "Same-label distinct vertices u,v in an edge require an auxiliary edge within that edge incident to u OR v. It does not mistakenly demand adjacency between u and v. Degree is the finite neighbor count and the label range is Fin L."
+    },
+    {
+      "topic": "Fixed witness parameters",
+      "source": "SingleTuran/CollisionClasses.lean",
+      "declaration": "bcValues / bcClosure",
+      "finding": "L and D stay fixed outside the closure/approximation quantifier. Fin(n+1) excludes empty ambient types; this is harmless for the positive intervals used here, and the zero value has an edgeless Fin1 representative when L is positive."
+    },
+    {
+      "topic": "Actual endpoint seed",
+      "source": "SingleTuran/SeedWidening.lean; SingleTuran/EndpointSeed.lean",
+      "declaration": "EndpointSeed / endpoint_seed",
+      "finding": "Seed is exactly existence of eta>0 with [alpha10,(1+eta)alpha10] contained in closure of BC(15,3) Lagrangians. The checked actual ten-graph construction has the prescribed common labels and degree-three witness. The lower endpoint is represented by a single edge, and the interval argument uses actual graph limits."
+    },
+    {
+      "topic": "Endpoint consequence interface and discharged transfer",
+      "source": "SingleTuran/EndpointConsequences.lean",
+      "declaration": "main_theorem_of_ordinary_transfer",
+      "finding": "EndpointConsequences.main_theorem_of_ordinary_transfer retains its explicit reusable argument. The new OrdinaryTransfer.ordinary_transfer proves that argument without extra mathematical hypotheses, so applying it discharges this interface. Standard-axiom auditing and the final isolated source rebuild remain separate checks."
+    },
+    {
+      "topic": "Alternative family proof",
+      "source": "SingleTuran/FamilyDensityRealization.lean; SingleTuran/FamilyFromBC.lean",
+      "declaration": "threshold family realization",
+      "finding": "The full arbitrary-family classification is obtained through genuine threshold families of finite graphs and their extremal densities; no assumed general family closedness theorem is used. This is a valid alternative proof route, not a weaker statement."
+    }
+  ],
+  "ordinary_transfer_review": {
+    "conclusion": "No semantic mismatch or extra mathematical hypothesis found in the explicit ordinary transfer proof.",
+    "verification_boundary": "This is an independent statement/proof-meaning review. Successful individual compilation and the parent final isolated clean rebuild are tracked separately.",
+    "files": [
+      {
+        "path": "SingleTuran/OrdinaryTreeConstruction.lean",
+        "sha256": "5ba4516ed0af868e20ef31a0688925ddb502c8cdc918e192687e407b088d151f"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTreeHom.lean",
+        "sha256": "a549e859eb5ce9753ab5abc6650aa904ca7e47ad930b5c0929f7066b63be75e7"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTransferDeletion.lean",
+        "sha256": "e9cd0aa71701f1ffe140c72b3563e899acc1da782199cf35042923932a30809b"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTransferUpper.lean",
+        "sha256": "33ce1b9079bdd867304c7d21f3be911fad852a85fc103c4d39d81ad8c48833f1"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTransferScalars.lean",
+        "sha256": "8f58ac485c5b4908d9796a6834469ece0cef16cc044938cad7a04d242540f3d7"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTransferLower.lean",
+        "sha256": "f819e5a6a359136a652a74e42585c9970055fd225b5108e95702fde583201d3d"
+      },
+      {
+        "path": "SingleTuran/OrdinaryTransfer.lean",
+        "sha256": "1ca8106820ceef8fc016a8da6881b1ecedfcf97fd043be7955e1e2a910bbe2a3"
+      }
+    ],
+    "checks": [
+      {
+        "topic": "Literal finite forbidden graph",
+        "declaration": "ordinaryTree",
+        "finding": "The vertex type is W ⊕ ((W×W) ⊕ ((W×W)×Fin s)). The first summand is the root copy, the second indexes a whole child copy of F for each root vertex, and the last gives s=r−2 auxiliary vertices private to each ordered parent/child-vertex pair. Sum tags keep all three classes disjoint; pair indices prevent auxiliary vertices from being shared between distinct connectors. Every connector has r vertices by the proved injective enumeration."
+      },
+      {
+        "topic": "Nonempty forbidden edge set",
+        "declaration": "ordinaryTree_edges_nonempty",
+        "finding": "A literal image of any existing root edge of F is an edge of the constructed graph. Thus F.edges.Nonempty implies the output forbidden graph has an edge, as required by the ordinary single spectrum."
+      },
+      {
+        "topic": "Hom avoidance lower mechanism",
+        "declaration": "ordinaryTree_noHom_thetaGraph",
+        "finding": "If the root copy avoids the unique apex, its image projects to G. Otherwise the child copy belonging to a root vertex mapped to the apex must avoid the apex: each parent/child-vertex pair lies in a connector edge, so edge-local injectivity prevents equality of their images. That child projects to G, contradicting F↛G. This includes isolated vertices of F because all parent/child pairs receive connectors."
+      },
+      {
+        "topic": "Upper vertex deletion bound",
+        "declaration": "lagrangian_le_upsilon_of_restrict_vertex_deletion / vertex_deletion_lagrangian_gt_of_large",
+        "finding": "The genuine polynomial is bounded by b*p^r+r*(1−p)*p^(r−1), using exactly the two counts outside a deleted vertex. Its maximum is the previously proved upsilon formula. Subtype deletion forces every mapped child vertex to avoid the parent, including isolates. Nonemptiness of that subtype follows from positive Lagrangian and r≥2, rather than being an unresolved final assumption."
+      },
+      {
+        "topic": "Minimum support reduction",
+        "declaration": "lagrangian_le_upsilon_of_noHom_ordinaryTree",
+        "finding": "An arbitrary finite target is reduced to an actual restriction of a minimum-support optimizer. Equal Lagrangian and two-coverage come from the proved explicit weight-merge argument. There is no assumed pair-coverage property of arbitrary targets. The empty target case is handled separately by Lagrangian zero."
+      },
+      {
+        "topic": "Private connector extension",
+        "declaration": "ordinaryTree_hom_of_avoiding_parent",
+        "finding": "For each distinct parent/child image pair, two-coverage supplies an actual r-edge and an enumeration with that pair first. Its remaining vertices define the images of the corresponding private auxiliary vertices. Independent target reuse across distinct connector edges is legitimate because this is an ordinary hypergraph homomorphism; the later density bridge separately relates that to ordinary injective-copy densities."
+      },
+      {
+        "topic": "Actual ordinary density on both sides",
+        "declaration": "ordinaryTree_turanDensity_le_upsilon / upsilon_le_ordinaryTree_turanDensity",
+        "finding": "Both bounds conclude about RGraph.turanDensity, whose definition is based on globally injective edge-preserving forbidden copies and extremal finite counts. The hom-avoiding Lagrangian identity is used as a proved bridge, not as a replacement definition of ordinary density."
+      },
+      {
+        "topic": "Lower approximation and normalization",
+        "declaration": "upsilon_le_ordinaryTree_turanDensity",
+        "finding": "The first coefficient approaches the actual π(F) through finite hom-avoiding graphs on nonempty Fin(n+1), including zero-density cases. Complete (r−1)-graphs on Fin(m+1) have Lagrangian tending to one by the proved uniform-weight bound. The actual thetaGraph has exact Lagrangian theta(r,λG,λC), including the factorial-normalized r multiplier. Joint continuity and diagonal limits give theta(r,πF,1)=upsilon(r,πF). No limit is assumed attained by a finite graph."
+      },
+      {
+        "topic": "Uniformity and final quantifiers",
+        "declaration": "ordinary_transfer",
+        "finding": "The construction and equality work at r=s+2. The final theorem starts from r≥3, writes r=(r−2)+2, and maps every actual single-spectrum member to another member at the same r. A finite-vertex reindexing theorem places the constructed graph into the Fin n coded spectrum. The theorem has type OrdinaryTransfer and no mathematical parameter, endpoint seed, pair-coverage, positive-optimum, or deleted-set hypothesis."
+      }
+    ]
+  }
+}

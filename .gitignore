@@ -1,0 +1,6 @@
+/.lake/
+/.verification/
+/.lean-compiler.lock
+/.local-runtime.json
+__pycache__/
+.DS_Store

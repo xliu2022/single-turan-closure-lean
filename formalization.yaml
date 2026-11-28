@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The closure of the single-forbidden Turán spectrum in large uniformities"
+  description: >-
+    For every sufficiently large uniformity r, the closure of the ordinary
+    Turán densities obtained by forbidding one finite r-uniform hypergraph
+    equals the set obtained by forbidding arbitrary families. Both sets consist
+    of zero and the closed interval from r!/r^r to one. Every family density can
+    therefore be approximated to any positive accuracy by forbidding a single
+    hypergraph. The threshold in r is uniform over all families and accuracies.
+  authors: ["Xizhi Liu"]
+  responsible_maintainers: ["Xizhi Liu"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C35", "05C60"]
+
+sources:
+  - title: "The closure of the single-forbidden Turán spectrum in large uniformities"
+    authors: ["Wanfang Chen", "Xizhi Liu"]
+    type: manuscript
+    relationship: formalizes
+    location: "paper/main.tex, Theorem 1.1 and Corollaries 1.2 and 1.3"
+  - title: "The complete structure of possible Turán densities in large uniformities"
+    authors: ["Heng Li", "Xizhi Liu", "Dhruv Mubayi"]
+    type: manuscript
+    relationship: adapts
+    location: "15 September 2026, proof of Theorem 1.2, sections 2 and 3. See paper/external/quadratic_compiler_endpoint_intervals_short(4).pdf."
+    note: >-
+      The formal proof uses the finite ten-uniform templates giving the endpoint
+      interval, together with the common collision bound from the main manuscript.
+  - title: "Tree suspensions and transfer functions for single degree Turán spectra"
+    authors: ["Jiangdong Ai", "Laihao Ding", "Hong Liu", "Haotian Yang"]
+    type: preprint
+    id: "https://arxiv.org/abs/2607.06518v1"
+    relationship: independently-proves
+    location: "The ordinary-density branch of Theorem 2.10 as cited in paper/main.tex"
+    note: >-
+      The Lean development gives its own finite-tree construction and both
+      extremal bounds for the ordinary transfer used here. The comparison is
+      with the quoted statement. The original development did not check the
+      proof in the cited preprint.
+  - title: "On possible Turán densities"
+    authors: ["Oleg Pikhurko"]
+    type: article
+    id: "https://doi.org/10.1007/s11856-014-0031-5"
+    relationship: background
+    note: "The manuscript places the single-forbidden result in the context of the finite-family spectrum."
+
+related_formalizations:
+  - id: "https://github.com/xliu2022/single-spectrum-lean"
+    relationship: builds-on
+    note: >-
+      The SingleSpectrum files supply the finite hypergraph, density and
+      Lagrangian foundations. The imported snapshot and local adaptations
+      are recorded file by file in docs/reused-source-provenance.json.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Probability/Distributions/Poisson/PoissonLimitThm.lean"
+    relationship: adapts
+    note: "SingleTuran/BinomialPoisson.lean adapts Yi Yuan's variable-parameter binomial-to-Poisson limit argument and retains the attribution."
+
+status:
+  scope: >-
+    The three compared statements cover the main equality, its interval
+    description and approximation for arbitrary forbidden families. Each
+    forbidden member has an edge. The empty family is included. The threshold
+    is existential. The manuscript-to-declaration correspondence for
+    intermediate results is recorded in docs/manuscript-map.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: other
+      models: ["OpenAI GPT"]
+      tool_setup: "The author reports using GPT in the original development."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex migrated the Lean modules, wrote the independent statement and
+        its equivalence to the proof library, and prepared and checked the
+        submission files.
+
+fidelity:
+  divergences: >-
+    The Challenge defines density as the limit of the ordinary normalized
+    extremal numbers on labelled finite vertex sets. The library defines it
+    as their infimum for n at least r and proves convergence. The Solution
+    identifies the extremal counts for every n and uses that convergence.
+    The transfer argument is proved independently. The family interval is
+    realized using threshold families. These proof changes preserve the
+    stated quantifiers and endpoints.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The supplied semantic audit covers the quantifiers, ordinary embeddings,
+    normalization, and the roles of the two mathematical inputs. Codex also
+    checked the three Challenge statements against the main manuscript. The
+    project records no independent human review of the Lean proof.
+
+alignment:
+  namespace: "SingleTuran.Registry"
+  statements:
+    - source: "Chen and Liu, Theorem 1.1"
+      lean: "SingleTuran.Registry.closure_single_eq_family"
+      module: "Solution"
+      status: "proved"
+    - source: "Chen and Liu, Corollary 1.2"
+      lean: "SingleTuran.Registry.full_interval_corollary"
+      module: "Solution"
+      status: "proved"
+    - source: "Chen and Liu, Corollary 1.3"
+      lean: "SingleTuran.Registry.approximation_corollary"
+      module: "Solution"
+      status: "proved"

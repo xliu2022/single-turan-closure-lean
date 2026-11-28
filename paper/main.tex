@@ -1,0 +1,1338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={The closure of the single-forbidden Turan spectrum in large uniformities},pdfauthor={}}
+\let\plainEqref\eqref
+\renewcommand{\eqref}[1]{\textcolor{blue}{\plainEqref{#1}}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\Cr}{\mathcal C_r}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\noto}{\nrightarrow}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\ex}{ex}
+\title{The closure of the single-forbidden Tur\'an spectrum\protect\\ in large uniformities}
+\author{}
+\date{Revised draft --- 22 October 2026}
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\begin{abstract}
+Let $\Pi_r^{(1)}$ be the set of ordinary Tur\'an densities of individual
+finite $r$-uniform hypergraphs, and let $\Pi_r^{(\infty)}$ be the set of
+densities of arbitrary forbidden families. We prove that, for every
+sufficiently large $r$,
+$\overline{\Pi_r^{(1)}}=\Pi_r^{(\infty)}=\{0\}\cup[r!/r^r,1]$.
+The proof combines the endpoint construction of Li, Liu and Mubayi with
+the single-forbidden transfer theorem of Ai, Ding, Liu and Yang. We first
+prove a cancellation lemma for templates whose repeated labels are
+controlled by an auxiliary graph of bounded degree. We then study binary
+labels on categorical products. Separated edge counts give intervals
+below $1/3$; allowing three consecutive even counts and controlling the
+remaining factors extends an interval beyond $1/e$. The transfer theorem
+fills the rest of the interval at the same uniformity. The construction
+gives upper and lower bounds for individual forbidden hypergraphs, and
+the uniformity threshold is independent of the target density and the
+approximation error.
+\end{abstract}
+\noindent\textbf{Keywords:} hypergraph Tur\'an density; single forbidden
+hypergraph; Lagrangian; categorical product; homomorphism.
+\par\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification:} 05C65, 05C35, 05C60.
+
+\section{Introduction}
+
+For an integer $r\ge2$, an $r$-graph is a finite simple $r$-uniform
+hypergraph. For a possibly infinite family $\mathcal F$ of $r$-graphs,
+let $\ex(n,\mathcal F)$ be the maximum number of edges in an $n$-vertex
+$r$-graph containing no member of $\mathcal F$ as a subgraph. Its
+ordinary Tur\'an density is
+\[
+ \pi_r(\mathcal F)=\lim_{n\to\infty}
+       \frac{\ex(n,\mathcal F)}{\binom nr}.
+\]
+The limit exists by averaging. Every forbidden graph is assumed to have
+an edge. We allow the empty forbidden family and set
+$\pi_r(\varnothing)=1$. Write
+\begin{align*}
+ \Pi_r^{(1)}&=\{\pi_r(F):F\text{ is a finite }r\text{-graph with an edge}\},\\
+ \Pi_r^{(\mathrm{fin})}&=\{\pi_r(\mathcal F):\mathcal F\text{ is finite}\},\\
+ \Pi_r^{(\infty)}&=\{\pi_r(\mathcal F):\mathcal F\text{ is arbitrary}\},
+ \qquad \alpha_r=\frac{r!}{r^r}.
+\end{align*}
+Here $\pi_r(F)=\pi_r(\{F\})$, and a bar denotes closure in $\R$.
+
+Erd\H{o}s's complete multipartite hypergraph theorem implies that
+$(0,\alpha_r)$ contains no Tur\'an density~\cite{Erdos1964}.
+Brown and Simonovits~\cite{BrownSimonovits1984} and
+Pikhurko~\cite{Pikhurko2014} proved that $\Pi_r^{(\infty)}$ is the closure
+of $\Pi_r^{(\mathrm{fin})}$. Replacing finite forbidden families by
+individual forbidden graphs is a further restriction: one member of a
+family need not have the same density as the family.
+
+Li, Liu and Mubayi~\cite{LiLiuMubayi2026} construct an interval of
+Lagrangian limits beginning at $\alpha_{10}$ and use it to determine
+$\Pi_r^{(\infty)}$ for all sufficiently large $r$.
+We show that their endpoint construction also gives approximation by
+individual forbidden hypergraphs.
+
+Our main result identifies the closure of the single-forbidden spectrum.
+\begin{theorem}\label{thm:main}
+There exists an integer $R$ such that, for every integer $r\ge R$,
+\begin{equation}\label{eq:main}
+ \overline{\Pi_r^{(1)}}=\Pi_r^{(\infty)}.
+\end{equation}
+\end{theorem}
+
+The proof gives the following explicit description of both sets.
+\begin{corollary}\label{cor:interval}
+For every sufficiently large integer $r$,
+\begin{equation}\label{eq:fullinterval}
+ \overline{\Pi_r^{(1)}}=\Pi_r^{(\infty)}
+       =\{0\}\cup[\alpha_r,1].
+\end{equation}
+\end{corollary}
+
+Equivalently, a single forbidden graph approximates any family density.
+\begin{corollary}\label{cor:approximation}
+There exists $R$ such that, for every $r\ge R$, every family $\mathcal F$
+of $r$-graphs and every $\varepsilon>0$, there is a finite nonempty
+$r$-graph $F$ with
+\[
+ |\pi_r(F)-\pi_r(\mathcal F)|<\varepsilon.
+\]
+\end{corollary}
+
+We prove~\eqref{eq:fullinterval} directly from the endpoint construction,
+without using the full interval theorem for families. Closure is needed
+because $\Pi_r^{(1)}$ is countable. The result does not give
+$\Pi_r^{(1)}=\Pi_r^{(\mathrm{fin})}$ or settle any prescribed small
+uniformity. We do not optimize or give a numerical value for $R$.
+
+\subsection*{Proof strategy and external inputs}
+Put $\Cr=\overline{\Pi_r^{(1)}}$. By \cref{lem:separation}, a class of
+templates with Lagrangian supremum $z$ gives $z\in\Cr$ if no product
+of graphs with Lagrangians greater than $z$ maps to a template.
+
+In the endpoint templates, an auxiliary graph of bounded degree records
+repeated labels inside edges. This lets us remove a large complete factor
+from a product map, with a bound independent of the template's order.
+\cref{sec:propagation} extends the seed interval while keeping these
+label and degree bounds finite.
+
+We then use two-part templates whose edges meet the first part in counts
+from a finite set $J$. Gaps of at least three force the part indicator
+to depend on one product coordinate. Poisson limits give
+$[\alpha_r,\rho]\subseteq\Cr$ for fixed $\rho<1/3$ and large $r$.
+Allowing three consecutive even counts leaves other coordinates with
+total count at most two. Controlling these coordinates allows the
+residues $\{0,2,4\}\pmod8$, whose limiting mass $3/8$ extends the
+interval beyond $1/e$.
+
+Finally, Ai, Ding, Liu and Yang~\cite[Theorem~2.10]{AiDingLiuYang2026}
+prove that, for every $r\ge3$,
+\begin{equation}\label{eq:upsilon}
+ \Upsilon_r(b)=\left(\frac{r-1}{r-b}\right)^{r-1},
+ \qquad \Upsilon_r(\Pi_r^{(1)})\subseteq\Pi_r^{(1)}.
+\end{equation}
+Iterating this map fills the remaining interval. We use only this
+single-forbidden transfer statement from their paper. The other main
+input is the endpoint construction of~\cite{LiLiuMubayi2026}, in the
+manuscript dated 15 September 2026. Its required property is stated in
+\cref{lem:seedinput}, and its label and degree bounds are checked in
+\cref{app:seed}.
+
+\section{Lagrangians, products and separation}\label{sec:prelim}
+
+For a finite $s$-graph $H$ and nonnegative weights $w=(w_v)$, define
+\begin{equation}\label{eq:lagrangian}
+ P_H(w)=s!\sum_{e\in E(H)}\prod_{v\in e}w_v,
+ \qquad \lambda_s(H)=\max_{\sum_v w_v=1}P_H(w).
+\end{equation}
+We use the normalized Lagrangian, so a single $s$-edge has value
+$\alpha_s$. We also use $\alpha_1=1$. A homomorphism $H\to T$ maps every
+edge bijectively onto an edge; it need not be injective on all vertices.
+For a homomorphism $\varphi$, the weights
+$w'_t=\sum_{v\in\varphi^{-1}(t)}w_v$ satisfy $P_H(w)\le P_T(w')$.
+Thus $\lambda_s(H)\le\lambda_s(T)$. Write $H\noto T$ when no
+homomorphism exists.
+
+We use the standard consequence of blow-up invariance
+\begin{equation}\label{eq:homformula}
+ \pi_s(F)=\sup\{\lambda_s(H):F\noto H\}.
+\end{equation}
+Indeed, if $F\noto H$, every blow-up of $H$ is $F$-free, so
+$\lambda_s(H)\le\pi_s(F)$. Conversely, let $\mathcal I(F)$ be the finite
+family of homomorphic images of $F$. Each image has a blow-up containing
+$F$, so blow-up invariance~\cite{BrownSimonovits1984} gives
+$\pi_s(\mathcal I(F))=\pi_s(F)$. An $\mathcal I(F)$-free graph $H$ on
+$n$ vertices satisfies $F\noto H$ and
+$\lambda_s(H)\ge s!|E(H)|/n^s$. Taking extremal such graphs and letting
+$n\to\infty$ proves the other inequality. Isolated vertices do not
+affect the argument.
+
+An $s$-graph is \emph{pair-covered} if every two distinct vertices occur
+together in an edge. Every positive-Lagrangian graph has an induced
+pair-covered subgraph with the same Lagrangian: take an optimal weighting
+with minimum support. If two supported vertices occur in no common edge,
+the polynomial is linear in their weights with their sum fixed, so all
+their mass can be moved to one of them without decreasing the value.
+This contradicts minimality of the support. In particular, such a
+support has at least $s$ vertices and no isolated vertex.
+
+The categorical product $A_1\times\cdots\times A_m$ of $s$-graphs has
+vertex set $\prod_i V(A_i)$. An $s$-set of tuples is an edge if its
+projection onto each factor is an edge and is injective. Every coordinate
+projection is a homomorphism. Set
+\[
+ c(s,N)=\frac{(N)_s}{N^s},\qquad
+ (N)_s=N(N-1)\cdots(N-s+1).
+\]
+
+The next lemma turns the exclusion of product homomorphisms into densities
+of single forbidden graphs.
+\begin{lemma}\label{lem:separation}
+Let $\mathcal D$ be a class of finite $s$-graphs with
+$\sup_{T\in\mathcal D}\lambda_s(T)=z\in(0,1)$. Suppose that, whenever
+$\lambda_s(A_i)>z$ for every $i\in[m]$, there is no homomorphism
+$\prod_{i=1}^m A_i\to T$ for any $T\in\mathcal D$.
+For every $N$ with $c(s,N)>z$, there is a finite nonempty $s$-graph $W_N$
+such that
+\begin{equation}\label{eq:separationbounds}
+ z\le\pi_s(W_N)\le\frac{z}{c(s,N)}.
+\end{equation}
+Consequently $z\in\overline{\Pi_s^{(1)}}$.
+\end{lemma}
+\begin{proof}
+Let $W_N$ be the product of all labelled $s$-graphs $A$ on $[N]$ with
+$s!|E(A)|/N^s>z$. There are finitely many factors, and the complete
+$s$-graph is one of them since $c(s,N)>z$. Each factor has an edge and
+Lagrangian greater than $z$. Thus $W_N$ has an edge, and the hypothesis
+and~\eqref{eq:homformula} give
+$\pi_s(W_N)\ge\sup_{T\in\mathcal D}\lambda_s(T)=z$.
+
+Suppose $W_N\noto H$. No listed factor maps to $H$, since $W_N$
+projects to every factor. Hence every $N$-vertex subgraph of any blow-up
+$G$ of $H$ has at most $zN^s/s!$ edges. If $|V(G)|=n\ge N$, averaging
+over its $N$-sets gives
+\[
+ \frac{|E(G)|}{\binom ns}
+ =\frac{1}{\binom nN}\sum_{U\in\binom{V(G)}N}
+       \frac{|E(G[U])|}{\binom Ns}
+ \le\frac{zN^s}{s!\binom Ns}=\frac{z}{c(s,N)}.
+\]
+Choose blow-ups whose part proportions approach an optimal weighting of
+$H$ to obtain $\lambda_s(H)\le z/c(s,N)$. Now~\eqref{eq:homformula}
+gives the upper bound in~\eqref{eq:separationbounds}, and $c(s,N)\to1$
+gives the last assertion.
+\end{proof}
+
+\subsection{Binary labels on products}
+Throughout this subsection, the factors are pair-covered $s$-graphs
+with an edge, where $s\ge3$. The next lemma shows how restrictions on
+edge sums limit the coordinates on which a binary label can depend.
+
+\begin{lemma}\label{lem:rectangles}
+Let $f:\prod_{i=1}^m V(A_i)\to\{0,1\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If the sum of $f$ on each product edge belongs to a set of integers
+whose distinct members differ by at least three, then $f$ is constant or
+depends on a single coordinate.
+\item If the sum of $f$ on every product edge is even, there are binary
+functions $f_i:V(A_i)\to\{0,1\}$ such that
+$f(v_1,\ldots,v_m)=\bigoplus_{i=1}^m f_i(v_i)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The assertion is immediate for $m=1$. Fix a coordinate, two distinct
+vertices $a,b$ in that factor, and two tuples $u,v$ in the other factors
+that differ in every coordinate. Pair-coverage lets us complete
+$(a,u),(b,v)$ to an edge of the product. Swapping $a,b$ in these two
+positions gives another product edge. The difference of the sums,
+$f(a,u)+f(b,v)-f(a,v)-f(b,u)$, has absolute value at most two.
+It is therefore zero in (i), and zero modulo two in (ii). Thus, over
+the corresponding field,
+\begin{equation}\label{eq:rectangleidentity}
+ f(a,u)-f(b,u)=f(a,v)-f(b,v).
+\end{equation}
+For arbitrary $u,v$, choose a tuple $w$ differing from both in every
+coordinate; each factor has at least three vertices. Apply
+\eqref{eq:rectangleidentity} to $u,w$ and to $v,w$. Thus the difference
+$f(a,u)-f(b,u)$ is independent of all other coordinates.
+
+Fix a base tuple $v^0$, put $c=f(v^0)$, and set
+$h_i(t)=f(v^0_1,\ldots,t,\ldots,v^0_m)-c$, with $t$ in position $i$.
+Changing coordinates one at a time gives
+$f(v_1,\ldots,v_m)=c+\sum_i h_i(v_i)$.
+Over $\Ftwo$, absorb $c$ into one summand. Over $\R$, each nonconstant
+$h_i$ has range of length one, since its values differ by binary
+values. Two nonconstant summands would give $f$ a range of length at
+least two, which is impossible.
+\end{proof}
+
+\section{Templates with bounded collision data}\label{sec:collision}
+
+We record repeated labels inside an edge by an auxiliary graph of bounded
+degree.
+\begin{definition}\label{def:bc}
+A finite $d$-graph $T$ has property $\BC(d,L,D)$ if it admits a label map
+$\ell:V(T)\to[L]$ and an auxiliary simple graph $B$ on $V(T)$ of maximum
+degree at most $D$ with the following property: for every $e\in E(T)$ and
+distinct $u,v\in e$ with $\ell(u)=\ell(v)$, the graph $B[e]$ contains an
+edge incident with $u$ or $v$.
+\end{definition}
+Define the corresponding size bound by
+\begin{equation}\label{eq:Kbound}
+ K(d,L,D)=\max\bigl\{d+1,\ L\max\{L,dD(d-1)+d+1\}\bigr\}.
+\end{equation}
+
+This property lets us remove a sufficiently large complete factor from
+a homomorphism, with a bound independent of the target's order.
+\begin{lemma}\label{lem:cancellation}
+Suppose $n\ge K(d,L,D)$, $X$ is a pair-covered $d$-graph with an edge,
+and $T$ has property $\BC(d,L,D)$. If
+$K_n^{(d)}\times X\to T$, then $X\to T$.
+\end{lemma}
+\begin{proof}
+Write the homomorphism as $h(a,v)$, with $a\in[n]$ and $v\in V(X)$.
+In each column $v$, choose a label appearing on at least $n/L$ rows,
+and let $S_v$ be the set of these rows. Call $v$ \emph{fixed} if some
+vertex $t_v$ of this chosen label appears at least $d$ times in its
+column, and fix such a $t_v$. Otherwise call $v$ \emph{unfixed}. In an
+unfixed column, each target vertex appears on at most $d-1$ rows in $S_v$.
+
+Suppose two unfixed vertices with the same chosen label lie in an edge
+$e$ of $X$. Keep the images $t_v$ for its fixed vertices. Assign rows to
+its unfixed vertices successively, avoiding previously assigned rows and
+images adjacent in $B$ to any fixed image or any previously chosen
+unfixed image. At most $dD$ target vertices are excluded by adjacency,
+each ruling out at most $d-1$ rows of the current $S_v$. At most $d-1$
+additional rows are already used. By~\eqref{eq:Kbound},
+\[
+ |S_v|\ge\frac nL\ge dD(d-1)+d+1>dD(d-1)+(d-1),
+\]
+so an available row remains. Finally assign distinct rows to the fixed vertices, each
+of which has at least $d$ choices for its specified image. The resulting
+image is an edge of $T$, and no auxiliary edge within it meets an unfixed
+image. This contradicts \cref{def:bc} for the two equal-label
+unfixed images.
+
+By pair-coverage, at most one unfixed vertex can have each chosen label.
+There are therefore at most $L$ unfixed vertices in $X$. Assign them
+distinct rows; this is possible since $|S_v|\ge n/L\ge L$
+by~\eqref{eq:Kbound}.
+Define $g(v)$ to be the resulting image on unfixed vertices and $t_v$ on
+fixed vertices. On any edge of $X$, choose rows for its fixed vertices
+distinct from each other and from the already assigned rows of its
+unfixed vertices. Each fixed vertex has at least $d$ choices and at most
+$d-1$ exclusions. The map $h$ shows that $g$ sends this edge to an edge
+of $T$. Thus $g$ is a homomorphism.
+\end{proof}
+
+When a trace graph is not pair-covered, we apply \cref{lem:cancellation}
+to a minimum optimal support.
+
+\subsection{An endpoint seed}
+
+The endpoint construction supplies an interval of Lagrangian limits with
+fixed collision bounds.
+\begin{lemma}\label{lem:seedinput}
+There exists $\eta>0$ such that
+\[
+ [\alpha_{10},(1+\eta)\alpha_{10}]
+ \subseteq\overline{\{\lambda_{10}(T):T\text{ has }\BC(10,15,3)\}}.
+\]
+\end{lemma}
+The interval is supplied by the construction proving
+\cite[Theorem~1.2]{LiLiuMubayi2026}. \cref{app:seed} verifies that
+all the finite templates used there have the indicated labels and
+auxiliary degree bound. The single-edge template may be adjoined to
+include the lower endpoint. This is the only part of the endpoint
+construction that is required below.
+
+For graphs $G,H$ on disjoint vertex sets, let $G*H$ have edges $e\cup f$
+with $e\in E(G)$ and $f\in E(H)$. If the uniformities are $a,b$, the
+best masses of the two parts are $a/(a+b)$ and $b/(a+b)$, giving
+\begin{equation}\label{eq:join}
+ \lambda_{a+b}(G*H)
+ =\frac{\alpha_{a+b}}{\alpha_a\alpha_b}
+     \lambda_a(G)\lambda_b(H).
+\end{equation}
+Use disjoint label sets and the union of the auxiliary graphs. The join
+then has bounded collision data: add the label bounds and take the larger
+degree bound. Adding a common anchor vertex to every edge also preserves
+the property, with one new label.
+
+Choose $h$ with $(1+\eta)^h\ge3$, and put $d_0=10h$. By~\eqref{eq:join},
+joining $h$ endpoint templates and adding $d-d_0$ anchors gives all limits
+in $[\alpha_d,(1+\eta)^h\alpha_d]$. This widens the initial interval by
+at least a factor of three, using $L_d=15h+d-d_0$ and $D_d=3$.
+
+\Needspace{6\baselineskip}
+The following interval is the starting point for the finite extensions below.
+\begin{lemma}\label{lem:wideseed}
+For every $d\ge d_0$ there are finite $L_d,D_d$ such that
+\[
+ [\alpha_d,3\alpha_d]
+ \subseteq\overline{\{\lambda_d(T):T\text{ has }\BC(d,L_d,D_d)\}}.
+\]
+The bounds depend on $d$ but not on approximation accuracy.
+\end{lemma}
+
+\section{Finite propagation of bounded collision classes}\label{sec:propagation}
+
+For $d\ge3$ and $b,c\ge0$, define
+\begin{equation}\label{eq:theta}
+ \Theta_d(b,c)=\max_{0\le x\le1}
+       \{bx^d+dc(1-x)x^{d-1}\}.
+\end{equation}
+The next construction realizes this operation on Lagrangians while
+keeping finite collision bounds.
+
+\begin{lemma}\label{lem:thetabc}
+Let $G$ be a $d$-graph with property $\BC(d,L,D)$, and let $F$ be a
+fixed $(d-1)$-graph on $n\ge1$ vertices. There is a $d$-graph $S$ with
+\[
+ \lambda_d(S)=\Theta_d(\lambda_d(G),\lambda_{d-1}(F))
+ \quad\text{and}\quad S\text{ having }\BC(d,Ln+1,nD).
+\]
+\end{lemma}
+\begin{proof}
+Take $V(S)=(V(G)\times V(F))\cup\{z\}$. A $d$-set not containing $z$
+is an edge when its first-coordinate projection is an edge of $G$.
+A $d$-set containing $z$ is an edge when the second coordinates of its
+other $d-1$ vertices form an edge of $F$. Both requirements imply
+injectivity of the relevant projection.
+
+For probability weights $w$ with mass $x$ on the product, put
+$p_v=\sum_u w_{(v,u)}$ and $q_u=\sum_v w_{(v,u)}$. Then
+\[
+ P_S(w)=P_G(p)+d(1-x)P_F(q)
+ \le x^d\lambda_d(G)+d(1-x)x^{d-1}\lambda_{d-1}(F).
+\]
+Taking the maximum gives the upper bound in~\eqref{eq:theta}. If
+$p^*,q^*$ are optimal probability weights for $G,F$, the weights
+$w_{(v,u)}=xp^*_vq^*_u$ and $w_z=1-x$ give equality for every $x$.
+This proves the identity.
+
+Label $(v,u)$ by $(\ell(v),u)$ and give $z$ a new label. Replace each
+auxiliary edge $vv'$ for $G$ by all pairs $(v,u)(v',u')$. The resulting
+auxiliary graph has maximum degree at most $nD$. A repeated-label pair
+in an edge avoiding $z$ has an auxiliary edge inherited from $G$. In an edge containing $z$,
+all other vertices have different second coordinates, so no label is
+repeated.
+\end{proof}
+
+Let $\Ls_s$ be the closure of the normalized Lagrangians of all finite
+$s$-graphs, including edgeless ones. Thus $0,1\in\Ls_s$, the latter by
+complete graphs of increasing order. Continuity and the construction
+above give
+\begin{equation}\label{eq:thetaL}
+ \Theta_s(\Ls_s,\Ls_{s-1})\subseteq\Ls_s.
+\end{equation}
+Put
+\begin{equation}\label{eq:ps}
+ p_s=\frac{\alpha_s}{\alpha_{s-1}}
+     =\left(1-\frac1s\right)^{s-1},\qquad e^{-1}<p_s\le\frac49
+     \quad(s\ge3).
+\end{equation}
+For $0\le b<c$, the derivative in~\eqref{eq:theta} is
+$sx^{s-2}((s-1)c-(sc-b)x)$, so the maximum occurs at
+$x=(s-1)c/(sc-b)$. Hence
+\begin{equation}\label{eq:thetaformula}
+ \Theta_s(b,c)
+   =c\left(\frac{(s-1)c}{sc-b}\right)^{s-1},
+ \qquad b<\Theta_s(b,c)<c.
+\end{equation}
+If $b\ge c$, its value is $b$. In particular, $\Theta_s(0,c)=p_sc$,
+and iteration in the first variable from zero converges to $c$.
+It follows from~\eqref{eq:thetaL} that
+\begin{equation}\label{eq:meshtransfers}
+ p_s\Ls_{s-1}\subseteq\Ls_s,
+ \qquad \Ls_{s-1}\subseteq\Ls_s.
+\end{equation}
+
+We next choose finitely many Lagrangian limits with small ratios between
+successive values, following~\cite[Claim~3.2]{LiLiuMubayi2026}.
+
+\begin{lemma}\label{lem:mesh}
+For every $s\ge2$ there is a finite set
+$T_s=\{c_0<\cdots<c_m\}\subseteq\Ls_s$ with $c_0=\alpha_s$, $c_m=1$
+and $c_i/c_{i-1}\le3/2$ for all $i\ge1$.
+\end{lemma}
+\begin{proof}
+Take $T_2=\{1/2,2/3,1\}$, using the Lagrangians of $K_2,K_3$ and the
+limit for complete graphs. Define $T_s=p_sT_{s-1}\cup T_{s-1}$ for
+$s\ge3$. Membership follows from~\eqref{eq:meshtransfers}, and the
+endpoints are $\alpha_s,1$. Each component has consecutive ratios at
+most $3/2$. For $s=3$, the gap between their spans has ratio
+$(1/2)/(4/9)=9/8$. For $s\ge4$, their spans overlap since
+$p_s>1/e>1/3>\alpha_{s-1}$ by~\eqref{eq:ps}.
+
+To check ratios in the overlapping case, take an element $x<1$ of the
+union. If $x<p_s$, use the first component; otherwise use the second.
+In that component, let $b$ be the least element greater than $x$ and $a$
+its predecessor. Then $a\le x<b\le(3/2)a\le(3/2)x$, so the successor
+of $x$ in the union obeys the same bound.
+\end{proof}
+
+The preceding construction extends the initial interval to any fixed
+endpoint below one, using only finitely many collision bounds.
+\begin{proposition}\label{prop:propagation}
+For every $d\ge d_0$ and every fixed $\beta\in[\alpha_d,1)$, there
+exist finite integers $L(d,\beta),D(d,\beta)$ such that
+\begin{equation}\label{eq:fullbcinterval}
+ [\alpha_d,\beta]\subseteq
+ \overline{\{\lambda_d(T):T\text{ has }
+       \BC(d,L(d,\beta),D(d,\beta))\}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $\beta\le3\alpha_d$, use \cref{lem:wideseed}. Otherwise put
+$a=\alpha_d$ and $p=p_d$. By \cref{lem:mesh} and the definition of
+$\Ls_{d-1}$, choose fixed finite $(d-1)$-graphs with increasing
+Lagrangians $c_0,\ldots,c_m$ satisfying
+\begin{equation}\label{eq:fixedmesh}
+ c_0=\alpha_{d-1}=a/p,\qquad c_m>\beta,
+ \qquad c_i\le q_0c_{i-1},\qquad q_0=\frac{31}{20}.
+\end{equation}
+Indeed, approximate the finitely many mesh values sufficiently closely
+to preserve their order and replace the ratio bound $3/2$ by $31/20$.
+Keep the first graph as a single edge and approximate the last value
+$1$ by a finite graph with Lagrangian above $\beta$.
+
+Set $q=8/5$. Suppose $v\ge a/p$ and $v<c\le qv$. Bernoulli's
+inequality and $a/v\le p$ give
+\[
+ \left(1-\frac{a}{dqv}\right)^{d-1}
+ \ge1-\frac{(d-1)a}{dqv}\ge1-\frac pq>0.
+\]
+By monotonicity in $c$ and~\eqref{eq:thetaformula},
+\begin{equation}\label{eq:strictslack}
+ \Theta_d(a,c)\le\Theta_d(a,qv)
+ =\frac{pqv}{(1-a/(dqv))^{d-1}}
+ \le\frac{pq}{1-p/q}\,v\le\frac{64}{65}\,v<v.
+\end{equation}
+For the last bound, $p\le4/9$ by~\eqref{eq:ps}, and
+$\frac{pq}{1-p/q}\le\frac{(4/9)(8/5)}{1-(4/9)/(8/5)}=\frac{64}{65}$.
+
+Start with $[a,v]=[a,3a]$ from \cref{lem:wideseed}. Since $3p>1$,
+we have $v\ge c_0=a/p$. Process $c_1,\ldots,c_m$ in order, keeping
+$v\ge(q_0/q)c_{i-1}$ before target $c_i$. If $c_i\le v$, skip it;
+the same bound then holds for the next target. Otherwise, $c_i\le q_0c_{i-1}\le qv$ by~\eqref{eq:fixedmesh}, so
+\eqref{eq:strictslack} and~\eqref{eq:thetaformula} give
+$\Theta_d(a,c_i)<v<\Theta_d(v,c_i)<c_i$.
+Continuity and monotonicity show that the image
+of $[a,v]$ under $b\mapsto\Theta_d(b,c_i)$ overlaps $[a,v]$ and extends
+it to $[a,\Theta_d(v,c_i)]$. Repeatedly replacing $v$ by
+$\Theta_d(v,c_i)$ makes $v$ tend to $c_i$. Since $q_0/q<1$, finitely
+many repetitions give $v\ge(q_0/q)c_i$. At the last target, continue
+until $v>\beta$, which is possible because $c_m>\beta$.
+
+Each repetition uses \cref{lem:thetabc} with one fixed coefficient
+graph. Keep the earlier classes as well as the new ones. Their union
+has common bounds given by the largest label and degree bounds. The
+number of targets and repetitions is finite, so these bounds do not
+depend on the accuracy of approximation within $[a,\beta]$.
+\end{proof}
+
+\begin{remark}
+Stopping after finitely many repetitions keeps the collision bounds
+finite. The inequality $q_0<q$ allows us to stop before each intermediate
+target. No uniform bound is asserted as $\beta$ tends to one.
+\end{remark}
+
+\section{Separated profiles and intervals below one third}\label{sec:separated}
+
+We first define the two-part targets. Let
+$J\subseteq\{3,\ldots,r-1\}$ be nonempty. For each $d\in J$, fix a
+nonempty $d$-graph $T_d$ and put $b_d=\lambda_d(T_d)$. The first part is
+\[
+ A=\prod_{d\in J}V(T_d),
+\]
+and the second part $B$ is a disjoint finite set of arbitrary size. An
+$r$-set is an edge if and only if it has $d$ vertices in $A$ for some $d\in J$ and
+their $d$-th coordinates form an edge of $T_d$. There is no further
+restriction on its vertices in $B$. Write $\mathcal D_r(J,(T_d))$ for
+this class of targets, and define
+\begin{equation}\label{eq:profilevalue}
+ Z_r(J,(b_d))=
+ \max_{0\le x\le1}\sum_{d\in J}\binom rd b_d(1-x)^d x^{r-d}.
+\end{equation}
+
+We first compute the largest Lagrangian approached by these targets.
+\begin{lemma}\label{lem:targetsup}
+The supremum of the Lagrangians of targets in
+$\mathcal D_r(J,(T_d))$ is $Z_r(J,(b_d))$.
+\end{lemma}
+\begin{proof}
+Let $w$ be a probability weighting of a target $T$, with mass $x$ on
+$B$. For each $d\in J$, the $d$-th marginal on $A$ gives the bound
+$b_d(1-x)^d$, and
+\[
+ (r-d)!\sum_{C\in\binom B{r-d}}\prod_{v\in C}w_v
+ \le\left(\sum_{v\in B}w_v\right)^{r-d}=x^{r-d}.
+\]
+Thus
+\begin{equation}\label{eq:targetpoly}
+ P_T(w)\le\sum_{d\in J}\binom rd b_d(1-x)^d x^{r-d}
+ \le Z_r(J,(b_d)).
+\end{equation}
+For the reverse bound, give $A$ mass $1-x$ with independent optimal
+marginals, and give $B$ uniform weights of total mass $x$, where $|B|=n$.
+The contribution of count $d$ is exactly
+\[
+ \binom rd b_d(1-x)^d x^{r-d}c(r-d,n).
+\]
+The edge condition in coordinate $d$ already makes the $A$ vertices
+distinct. Since $c(r-d,n)\to1$ for every $d\in J$, let $n\to\infty$
+and then maximize over $x$.
+\end{proof}
+
+For an $r$-graph $H$, its $d$-shadow $\partial_d H$ consists of all
+$d$-subsets contained in its edges. Every edge of $H$ therefore gives
+a copy of $K_r^{(d)}$ in this shadow.
+
+The next lemma transfers the target bound to the factor that determines
+the part indicator.
+\begin{lemma}\label{lem:trace}
+Suppose $T_d$ has $\BC(d,L_d,D_d)$ for each $d\in J$ and
+\begin{equation}\label{eq:profilethreshold}
+ r\ge\max_{d\in J}K(d,L_d,D_d).
+\end{equation}
+Let $\varphi:\prod_{i=1}^m H_i\to T$ be a homomorphism to a member of
+$\mathcal D_r(J,(T_d))$, where all factors have edges. If the pullback
+of the $A$-indicator depends only on coordinate $h$, then
+\[
+ \lambda_r(H_h)\le Z_r(J,(b_d)).
+\]
+\end{lemma}
+\begin{proof}
+Let $U\subseteq V(H_h)$ be the set where the indicator is one, and put
+$V=V(H_h)\setminus U$. Every edge of $H_h$ meets $U$ in a number from
+$J$, since it extends to a product edge. For $d\in J$, let $X_d$ consist
+of the sets $e\cap U$ with $e\in E(H_h)$ and $|e\cap U|=d$.
+The map $\varphi$, followed by coordinate $d$ of the target, gives
+\begin{equation}\label{eq:tracemap}
+ X_d\times\prod_{i\ne h}\partial_d H_i\longrightarrow T_d.
+\end{equation}
+Indeed, extend a trace edge and the other shadow edges to $r$-edges,
+and match the remaining positions arbitrarily. Exactly the trace
+positions map to $A$, so their $d$-th coordinates form an edge of $T_d$.
+
+We claim that $\lambda_d(X_d)\le b_d$. Otherwise, restrict $X_d$ to a
+minimum optimal support $X'_d$, which is pair-covered. If $m\ge2$,
+choose one $r$-edge in each other factor. Identifying them with $[r]$
+gives a diagonal map $K_r^{(d)}\to\prod_{i\ne h}\partial_d H_i$.
+Together with~\eqref{eq:tracemap}, this gives
+$X'_d\times K_r^{(d)}\to T_d$. By~\eqref{eq:profilethreshold} and
+\cref{lem:cancellation}, $X'_d\to T_d$, contrary to
+$\lambda_d(X'_d)=\lambda_d(X_d)>b_d=\lambda_d(T_d)$.
+For $m=1$, \eqref{eq:tracemap} gives this contradiction directly.
+
+For any probability weighting $w$ of $H_h$ with mass $x$ on $V$, allow
+all complementary $(r-d)$-sets for each edge of $X_d$. The calculation
+in~\eqref{eq:targetpoly} then gives
+\[
+ P_{H_h}(w)\le\sum_{d\in J}\binom rd\lambda_d(X_d)(1-x)^d x^{r-d}
+ \le Z_r(J,(b_d)),
+\]
+as required.
+\end{proof}
+
+Separated edge counts now place the target value in $\Cr$.
+\begin{proposition}\label{prop:separated}
+Assume~\eqref{eq:profilethreshold}, and suppose distinct members of $J$
+differ by at least three. Then
+\[
+ Z_r(J,(b_d))\in\Cr.
+\]
+\end{proposition}
+\begin{proof}
+Put $z=Z_r(J,(b_d))$. Since the templates are nonempty and $0,r\notin J$,
+we have $0<z<1$. Suppose a product of factors with Lagrangian greater
+than $z$ maps to a target in $\mathcal D_r(J,(T_d))$. Restrict each
+factor to a minimum optimal support. The pullback of the $A$-indicator
+has all its edge sums in $J$. By \cref{lem:rectangles}(i), it depends on
+one coordinate; it cannot be constant since $0,r\notin J$.
+Now \cref{lem:trace} contradicts the Lagrangian bound on that factor.
+Apply \cref{lem:targetsup,lem:separation} to conclude.
+\end{proof}
+
+\subsection{A fixed initial interval}
+
+The seed gives an initial interval whose upper endpoint is independent of $r$.
+\begin{lemma}\label{lem:smallinterval}
+There exist $\delta>0$ and $R_0$ such that
+$[\alpha_r,\delta]\subseteq\Cr$ for every $r\ge R_0$.
+\end{lemma}
+\begin{proof}
+Fix $d=d_0$ and the bounded collision class from \cref{lem:wideseed},
+with bounds $L,D$. Let $r\ge K(d,L,D)$ and write $r=d+t+j$, where
+$t\ge1$ and $j\ge0$. Join a template $T$ from this class to complete
+$t$-graphs of increasing order, and add $j$ distinct common anchors.
+By~\eqref{eq:join}, the resulting Lagrangians have supremum
+\begin{equation}\label{eq:anchorvalue}
+ z=\Gamma\lambda_d(T),\qquad
+ \Gamma=\frac{\alpha_r}{\alpha_d\alpha_t}.
+\end{equation}
+The optimal masses on these parts are $d/r,t/r,1/r,\ldots,1/r$.
+
+Suppose a product of factors with Lagrangian greater than $z$ maps to
+such a target. Restrict its factors to minimum optimal supports. The indicators of the $d$-part, the $t$-part
+and each anchor have fixed edge sums strictly between zero and $r$.
+By \cref{lem:rectangles}(i), each depends on one coordinate and is
+nonconstant. Two nonempty sets determined by different coordinates
+intersect. Since the target parts are disjoint, all these indicators
+must depend on the same coordinate $h$.
+
+In the pair-covered factor $H_h$, a set meeting every edge once is a
+singleton: two vertices in that set would occur together in an edge.
+Thus each anchor corresponds to one vertex. The $d$-trace graph has
+Lagrangian at most $\lambda_d(T)$, by the argument of \cref{lem:trace}
+and \cref{lem:cancellation}. If a weighting has part masses
+$u,v,y_1,\ldots,y_j$, allowing all $t$-sets in the second part gives
+\[
+ P_{H_h}(w)\le\frac{r!}{d!\,t!}\lambda_d(T)u^dv^t\prod_{k=1}^j y_k
+ \le\Gamma\lambda_d(T)=z,
+\]
+where the last inequality uses the optimal masses above.
+Thus no product whose factors all have Lagrangian greater than $z$ maps
+to a target. The fixed part counts give $0<z<1$, so
+\cref{lem:separation} yields $z\in\Cr$.
+
+Let $\lambda_d(T)$ approach each value in $[\alpha_d,3\alpha_d]$.
+By~\eqref{eq:anchorvalue} and closedness, for $1\le t\le r-d$ we obtain
+\begin{equation}\label{eq:anchorintervals}
+ \left[\frac{\alpha_r}{\alpha_t},
+       \frac{3\alpha_r}{\alpha_t}\right]\subseteq\Cr.
+\end{equation}
+These intervals overlap, since their successive left endpoints have ratio
+$\alpha_t/\alpha_{t+1}=(1+1/t)^t<e<3$. Their union therefore contains
+$[\alpha_r,3\alpha_r/\alpha_{r-d}]$. Moreover,
+\[
+ \frac{3\alpha_r}{\alpha_{r-d}}
+ =3\prod_{n=r-d}^{r-1}\frac{\alpha_{n+1}}{\alpha_n}
+ =3\prod_{n=r-d}^{r-1}\left(\frac n{n+1}\right)^n
+ >3e^{-d}.
+\]
+Take $\delta=3e^{-d}$ and increase $R_0$ so that $\alpha_r<\delta$
+for all $r\ge R_0$.
+\end{proof}
+
+For a finite set $J$ of nonnegative integers, write
+\begin{equation}\label{eq:kappa}
+ \kappa_r(J)=\max_{0\le p\le1}\Prob(\Bin(r,p)\in J).
+\end{equation}
+
+Counts divisible by three extend the initial interval to any fixed
+$\rho<1/3$.
+\begin{proposition}\label{prop:third}
+For every fixed $\rho\in(0,1/3)$ there is $R(\rho)$ such that
+$[\alpha_r,\rho]\subseteq\Cr$ for every $r\ge R(\rho)$.
+\end{proposition}
+\begin{proof}
+Choose $\beta\in(0,1)$ and $a\in(0,1/3)$ with
+$\beta(1/3-a)>\rho$. Choose $d_{\min}\ge\max\{d_0,3\}$ such that
+$\alpha_{d_{\min}}<\min\{\delta,\beta\}$, where $\delta$ is from
+\cref{lem:smallinterval}. For $Y\sim\Poi(t)$, the root-of-unity filter gives
+\[
+ \Prob(Y\equiv0\pmod3)
+ =\frac{1+2e^{-3t/2}\cos(\sqrt3t/2)}3.
+\]
+Choose a fixed large $t$ such that this probability exceeds $1/3-a/3$
+and $\Prob(Y<d_{\min})<a/3$. Then choose a finite $d_{\max}>d_{\min}$
+with $\Prob(Y>d_{\max})<a/3$. For
+$J=\{d\in[d_{\min},d_{\max}]:d\equiv0\pmod3\}$, we have
+\begin{equation}\label{eq:thirdmass}
+ \Prob(Y\in J)>\left(\frac13-\frac a3\right)-\frac a3-\frac a3
+ =\frac13-a.
+\end{equation}
+Thus $J$ is nonempty and its distinct members differ by at least three.
+
+Put $d_* =\min J$ and $a_* =\alpha_{d_*}<\delta$. For each $d\in J$,
+\cref{prop:propagation} supplies a bounded collision class approximating
+$[\alpha_d,\beta]$. Since $\alpha_d\le a_*$, these classes can all
+approximate any common coefficient $c\in[a_*,\beta]$.
+Choose $r$ above their finitely many cancellation thresholds.
+By \cref{prop:separated}, continuity in~\eqref{eq:profilevalue} and
+closedness of $\Cr$,
+\begin{equation}\label{eq:thirdprofileinterval}
+ [a_*\kappa_r(J),\beta\kappa_r(J)]\subseteq\Cr.
+\end{equation}
+Indeed, when all coefficients equal $c$, the maximum
+in~\eqref{eq:profilevalue} is $c\kappa_r(J)$ by~\eqref{eq:kappa}.
+The collision bounds are fixed throughout this approximation.
+
+Evaluating~\eqref{eq:kappa} at $p=t/r$ gives
+\[
+ \beta\kappa_r(J)\ge\beta\Prob(\Bin(r,t/r)\in J)
+ \longrightarrow\beta\Prob(Y\in J)>\beta(1/3-a)>\rho,
+\]
+where the strict bound uses~\eqref{eq:thirdmass}.
+For all sufficiently large $r$, the upper endpoint
+in~\eqref{eq:thirdprofileinterval} exceeds $\rho$, while its lower
+endpoint is at most $a_*<\delta$. It therefore overlaps the interval
+from \cref{lem:smallinterval}, and their union contains
+$[\alpha_r,\rho]$.
+\end{proof}
+
+\section{Even profiles with short runs}\label{sec:even}
+
+The preceding construction uses separated counts with limiting mass
+$1/3$. To pass $1/e$, we allow closer counts and control the additional
+factors that can then occur in a product map.
+
+\subsection{A threshold for zero-or-two factors}
+
+For $r\ge4$, define
+\begin{equation}\label{eq:tau}
+ \tau_r=\max_{0\le x\le1}
+ \frac{\binom r2(1-x)^2x^{r-2}}{1-x^r},
+\end{equation}
+where the expression at $x=1$ is defined to be zero.
+
+The next limit places this threshold strictly below $1/3$.
+\begin{lemma}\label{lem:taulimit}
+We have
+\begin{equation}\label{eq:taulimit}
+ \tau_r\longrightarrow
+ \tau_*:=\max_{t\ge0}\frac{t^2}{2(e^t-1)},
+ \qquad \frac14<\tau_*<\frac13.
+\end{equation}
+The expression at $t=0$ is defined by continuity.
+\end{lemma}
+\begin{proof}
+Set $x=e^{-t/r}$. The expression in~\eqref{eq:tau} becomes
+\[
+ \frac{\binom r2(1-e^{-t/r})^2e^{-(1-2/r)t}}{1-e^{-t}}
+ \longrightarrow\frac{t^2}{2(e^t-1)},
+\]
+uniformly on each bounded $t$-interval. Since $1-e^{-t/r}\le t/r$ and
+$r\ge4$, the left side is at most
+$t^2e^{-t/2}/[2(1-e^{-t})]$, which tends to zero as $t\to\infty$.
+The maxima therefore converge.
+
+To prove the upper bound, it suffices to show
+$e^t-1>(3/2)t^2$ for $t>0$. For $0<t\le1$,
+$e^t-1>t+t^2/2\ge3t^2/2$.
+For $t\ge2$, the difference is positive at $2$ because $e^2>7$, and
+its derivative $e^t-3t$ is increasing and at least $e^2-6>0$.
+For $t=1+u$, $0\le u\le1$, use $e>8/3$ and the first four terms of
+$e^u$ to obtain
+\[
+ e^t-1-\frac32t^2>
+ \frac16-\frac u3-\frac{u^2}6+\frac{4u^3}9
+ \ge\frac{71-17\sqrt{17}}{576}>0.
+\]
+The cubic has its minimum on $[0,1]$ at $u=(1+\sqrt{17})/8$, as follows
+by differentiation. The limiting function in~\eqref{eq:taulimit}
+tends to zero at both ends of $(0,\infty)$, so its attained maximum is
+strictly below $1/3$. At $t=1$ its value is $1/[2(e-1)]>1/4$, since $e<3$.
+\end{proof}
+
+Above this threshold, deleting the vertices labelled one preserves the
+required Lagrangian bound.
+\begin{lemma}\label{lem:zerotwo}
+Suppose the vertices of an $r$-graph $H$ have binary labels and every edge
+has either zero or two vertices labelled one. If
+$\lambda_r(H)>z\ge\tau_r$, the induced zero-labelled subgraph $H_0$
+satisfies $\lambda_r(H_0)>z$.
+\end{lemma}
+\begin{proof}
+Put $b=\lambda_r(H_0)$. If $b\le z$, every probability weighting with
+mass $x$ on the zero-labelled vertices satisfies, by~\eqref{eq:tau},
+\[
+ P_H(w)\le bx^r+\binom r2(1-x)^2x^{r-2}
+ \le zx^r+\tau_r(1-x^r)\le z.
+\]
+This contradicts $\lambda_r(H)>z$.
+\end{proof}
+
+\subsection{One dominant coordinate}
+
+Let $J$ be a nonempty finite set of even integers such that
+\begin{equation}\label{eq:shortj}
+ 8\le\min J\le\max J=M,
+ \qquad \{a,a+2,a+4,a+6\}\nsubseteq J\text{ for every }a.
+\end{equation}
+
+The next lemma shows that one factor accounts for all but at most two
+ones in every edge tuple.
+\begin{lemma}\label{lem:dominant}
+Suppose $r>2M^2+2M$ and the $H_i$ are pair-covered $r$-graphs with edges.
+Let $f:\prod_iV(H_i)\to\{0,1\}$ have its sum on every product edge in
+$J$. There are binary functions $g_i$ and an index $h$ such that
+\[
+ f(v_1,\ldots,v_m)=\bigoplus_i g_i(v_i),
+\]
+and the following properties hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Every edge of $H_h$ has between $\min J-2$ and $M$ ones.
+\item Writing $M_i=\max_{e\in E(H_i)}\sum_{v\in e}g_i(v)$, we have
+$\sum_{i\ne h}M_i\le2$.
+\item Each minor factor $i\ne h$ has edge counts contained in $\{0,2\}$,
+has edge count exactly one on every edge, or is identically labelled zero.
+In the exactly-one case, its one-labelled set is a singleton vertex
+belonging to every edge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By \cref{lem:rectangles}(ii), $f$ is the XOR of binary functions $f_i$.
+Choose one edge in each factor, and let $a_i$ be its number of ones.
+Match these edges by independent uniform permutations of $r$ positions.
+At a fixed position, the XOR is odd with probability
+$\frac12(1-\prod_i(1-2a_i/r))$. Hence its total number $Z$ of ones satisfies
+\begin{equation}\label{eq:xorexpectation}
+ \Exp Z=\frac r2\left(1-\prod_i\left(1-\frac{2a_i}{r}\right)\right)
+ \le M.
+\end{equation}
+Thus the product is at least $1-2M/r>0$. No edge has count $r/2$.
+Fixing the other edges shows that the sign of $1-2a_i/r$ cannot change
+within a factor. Each factor has all counts below $r/2$ or all above it,
+and the latter factors are even in number. Complement their labels;
+this leaves $f$ unchanged. The resulting functions $g_i$ have all edge
+counts below $r/2$.
+
+For any edge tuple, now use $a_i$ for these new counts and put
+$S=\sum_i a_i$. By~\eqref{eq:xorexpectation} and $1-u\le e^{-u}$,
+\[
+ 1-\frac{2M}{r}\le\prod_i\left(1-\frac{2a_i}{r}\right)\le e^{-2S/r}.
+\]
+Taking logarithms and using
+$-\log(1-u)\le u+u^2/[2(1-u)]$ for $0\le u<1$ gives
+\begin{equation}\label{eq:totaltokens}
+ S\le-\frac r2\log(1-2M/r)
+ \le M+\frac{M^2}{r-2M}<M+1.
+\end{equation}
+Since $S$ is an integer, $S\le M<r$. Put all one positions in different
+rows. This is a valid matching and gives XOR count $S$, so $S\in J$
+and $S\ge8$.
+
+Put $a_{\max}=\max_i a_i$. Suppose $S-a_{\max}\ge3$. We can choose
+three disjoint pairs of ones, each pair from different factors. If
+$a_{\max}\ge3$, pair three ones in a largest factor with three outside
+it. If $a_{\max}\le2$, choose the pairs greedily: before the third
+choice at least four ones remain, and no factor contains more than two.
+
+Starting with all ones in separate rows, place the members of any zero,
+one, two or three chosen pairs in common rows. Each factor keeps its
+prescribed count, and the resulting XOR counts are
+$S,S-2,S-4,S-6$. All four would lie in $J$, contrary
+to~\eqref{eq:shortj}. Thus
+\begin{equation}\label{eq:minorcount}
+ S-a_{\max}\le2
+\end{equation}
+for every edge tuple.
+
+Choose an edge attaining $M_i$ in each factor. By~\eqref{eq:minorcount},
+the largest count is at least $\min J-2\ge6$ and all other counts sum
+to at most two. Its coordinate $h$ is therefore unique, and
+$\sum_{i\ne h}M_i\le2$. In any edge tuple,
+$\min J-2\le S-\sum_{i\ne h}a_i=a_h\le S\le M$,
+which proves (i) and (ii).
+
+The parity of each factor's count is fixed: keep the other edges fixed
+and use $S\in J$. In a minor factor, even parity allows only zero or
+two, and odd parity forces one. A set meeting every edge once is a
+singleton by pair-coverage. Every vertex of a pair-covered factor with
+an edge belongs to an edge, so maximum count zero means every label is
+zero. This proves (iii).
+\end{proof}
+
+\begin{remark}
+\cref{lem:dominant} holds for both even and odd $r$. Complementing an
+even number of factors preserves the XOR, even when it changes the
+individual edge parities.
+\end{remark}
+
+\subsection{Controlling the exceptional factors}
+Define
+\begin{equation}\label{eq:erosions}
+ E_1(J)=\{a\in\mathbb Z:a-1,a+1\in J\},\qquad
+ E_2(J)=\{a\in\mathbb Z:a-2,a,a+2\in J\}.
+\end{equation}
+
+These two count sets bound the dominant factor when one or two minor
+factors have a universal vertex labelled one.
+\begin{proposition}\label{prop:even}
+Suppose $J$ satisfies~\eqref{eq:shortj}, $r>2M^2+2M$, and each $T_d$
+has $\BC(d,L_d,D_d)$, with~\eqref{eq:profilethreshold} holding. Put
+$b_d=\lambda_d(T_d)$ and $z=Z_r(J,(b_d))$. If
+\begin{equation}\label{eq:evencondition}
+ z\ge\max\{\tau_r,\kappa_r(E_1(J)),\kappa_r(E_2(J))\},
+\end{equation}
+then $z\in\Cr$.
+\end{proposition}
+\begin{proof}
+Suppose a product of graphs $H_i$ with Lagrangian greater than $z$ maps
+to a target in $\mathcal D_r(J,(T_d))$. Restrict each factor to a minimum
+optimal support. Pull back the $A$-indicator and apply
+\cref{lem:dominant}.
+
+For each minor factor with counts zero or two, \cref{lem:zerotwo}
+and~\eqref{eq:evencondition} allow restriction to its zero-labelled
+induced subgraph while keeping Lagrangian greater than $z$.
+Restrict further to a minimum optimal support. The original map restricts
+to the new product, and every factor still has an edge. Each remaining
+minor factor is identically zero or has one one-labelled vertex in every
+edge. Call such a vertex a root. By \cref{lem:dominant}(ii), the number
+$q$ of root factors is at most two.
+
+Suppose $q=1$. For any dominant edge with $a$ ones, match the root to a
+one or a zero to obtain counts $a-1,a+1\in J$. Thus every edge of $H_h$
+has its count in $E_1(J)$, by~\eqref{eq:erosions}. For a probability
+weighting with mass $p$ on the one-labelled vertices, allowing all edges
+with those counts gives
+\begin{equation}\label{eq:exceptionalpoly}
+ P_{H_h}(w)\le\sum_{a\in E_1(J)}\binom ra p^a(1-p)^{r-a}
+ \le\kappa_r(E_1(J))\le z,
+\end{equation}
+using~\eqref{eq:kappa} and~\eqref{eq:evencondition}. This is a contradiction.
+
+If $q=2$, align the roots to obtain count $a$. Match them to two distinct
+one positions or two distinct zero positions to obtain $a-2$ or $a+2$.
+These choices are possible since $a\ge\min J-2\ge6$ and $r-a\ge r-M>2$.
+Thus every dominant count lies in $E_2(J)$, and the bound
+in~\eqref{eq:exceptionalpoly}, with $E_2(J)$ in place of $E_1(J)$,
+gives $\lambda_r(H_h)\le\kappa_r(E_2(J))\le z$, again a contradiction.
+
+If $q=0$, the pulled-back indicator depends only on coordinate $h$.
+Then \cref{lem:trace} gives $\lambda_r(H_h)\le z$. Its hypotheses still
+hold because each restricted factor has an edge.
+
+All cases contradict the assumed Lagrangians. Now
+\cref{lem:targetsup,lem:separation} give $z\in\Cr$.
+\end{proof}
+
+\section{A profile interval extending past \texorpdfstring{$1/e$}{1/e}}\label{sec:poisson}
+
+We first pass from binomial profile probabilities to Poisson probabilities,
+including the maximum over the mean.
+\begin{lemma}\label{lem:binpoisson}
+For every fixed finite set $E$ of nonnegative integers,
+\begin{equation}\label{eq:binpoisson}
+ \kappa_r(E)\longrightarrow
+       \sup_{t\ge0}\Prob(\Poi(t)\in E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $E=\varnothing$ is immediate. Put $k=\max E$ and $t=rp$.
+For every fixed $T$ and $j\in E$,
+\[
+ \binom rj(t/r)^j(1-t/r)^{r-j}
+       \longrightarrow e^{-t}\frac{t^j}{j!}
+       \quad\text{uniformly for }0\le t\le T.
+\]
+Thus the profile probabilities converge uniformly on $[0,T]$.
+For $t>T>2k$, Chebyshev's inequality and
+$\operatorname{Var}(\Bin(r,p))\le t$ give
+\[
+ \Prob(\Bin(r,p)\in E)
+       \le\frac{t}{(t-k)^2}\le\frac4t\le\frac4T.
+\]
+The same bound holds for $\Poi(t)$. The maxima on $[0,T]$ therefore
+converge, and the values outside this interval are at most $4/T$.
+Letting $T\to\infty$ proves~\eqref{eq:binpoisson}.
+\end{proof}
+
+For a set of residues $B$ modulo eight, the root-of-unity filter gives
+\begin{equation}\label{eq:poissonresidues}
+ \left|\Prob(\Poi(t)\bmod8\in B)-\frac{|B|}{8}\right|
+ \le7e^{-\gamma t},\qquad \gamma=1-\cos(\pi/4)>0.
+\end{equation}
+Indeed, for $\omega=e^{\pi i/4}$ the probability is
+\[
+ \frac18\sum_{k=0}^7 e^{t(\omega^k-1)}
+                    \sum_{b\in B}\omega^{-kb}.
+\]
+The term $k=0$ is $|B|/8$. Each of the other seven terms has modulus
+at most $e^{-\gamma t}$, since $|B|/8\le1$.
+
+The residues $0,2,4$ modulo eight now give an interval ending above $1/e$.
+\begin{proposition}\label{prop:pastbarrier}
+For every sufficiently large integer $r$,
+\begin{equation}\label{eq:037}
+ [\alpha_r,37/100]\subseteq\Cr.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\tau_*<\sigma<1/3$. By~\eqref{eq:taulimit}, $\sigma>1/4$.
+Choose $\varepsilon_0>0$ with $1/4+2\varepsilon_0<\sigma$, then
+choose $T$ with $7e^{-\gamma T}<\varepsilon_0$. Finally, choose an
+integer $\ell\ge\max\{d_0,8\}$ with $\alpha_\ell<\sigma$ and
+$T/(\ell-2)<\varepsilon_0$. Markov's inequality gives
+\begin{equation}\label{eq:poissonsmallmean}
+ \sup_{0\le t\le T}\Prob(\Poi(t)\ge\ell-2)
+       \le\frac{T}{\ell-2}<\varepsilon_0.
+\end{equation}
+
+For an integer $M>\ell$, to be fixed below, put
+\begin{equation}\label{eq:jmod8}
+ J=\{d\in[\ell,M]:d\bmod8\in\{0,2,4\}\}.
+\end{equation}
+This set has no four consecutive even counts. By~\eqref{eq:erosions},
+\[
+ E_1(J)\subseteq\{a:a\bmod8\in\{1,3\}\},\qquad
+ E_2(J)\subseteq\{a:a\bmod8=2\},
+\]
+and every member is at least $\ell-2$. For $t\le T$, use
+\eqref{eq:poissonsmallmean}; for $t\ge T$, use
+\eqref{eq:poissonresidues}. For every finite $M$, this gives
+\begin{equation}\label{eq:erodedbounds}
+ \sup_{t\ge0}\Prob(\Poi(t)\in E_1(J))\le\frac14+\varepsilon_0,
+ \qquad
+ \sup_{t\ge0}\Prob(\Poi(t)\in E_2(J))\le\frac18+\varepsilon_0.
+\end{equation}
+
+Set $\beta=99/100$ and $v=37/100$. The available margin is
+\begin{equation}\label{eq:margin}
+ \beta\frac38=\frac{297}{800}>
+ v=\frac{296}{800}>\frac1e,
+\end{equation}
+where the last inequality follows from $e>65/24>100/37$.
+Choose $\varepsilon>0$ with $3\beta\varepsilon<1/800$.
+By~\eqref{eq:poissonresidues}, we can fix $t_0$ so large that
+$\Prob(\Poi(t_0)\bmod8\in\{0,2,4\})>3/8-\varepsilon$ and
+$\Prob(\Poi(t_0)<\ell)<\varepsilon$.
+Then fix $M>\ell$ with $\Prob(\Poi(t_0)>M)<\varepsilon$.
+Subtracting the two tails gives
+\begin{equation}\label{eq:largejmass}
+ \beta\Prob(\Poi(t_0)\in J)
+       >\beta(3/8-3\varepsilon)>v.
+\end{equation}
+Thus $\ell,M,t_0$ and $J$ are fixed before $r$.
+
+Put $d_*=\min J$, $a_*=\alpha_{d_*}$ and
+$\rho_0=(\sigma+1/3)/2$. For each $d\in J$, choose the common
+collision bounds supplied by \cref{prop:propagation} for this $\beta$.
+Choose $r$ so large that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $r$ exceeds all these cancellation thresholds and $2M^2+2M$;
+\item $\tau_r,\kappa_r(E_1(J)),\kappa_r(E_2(J))<\sigma$;
+\item $\beta\kappa_r(J)>v$;
+\item $[\alpha_r,\rho_0]\subseteq\Cr$.
+\end{enumerate}
+Condition (b) follows from \cref{lem:taulimit,lem:binpoisson} and
+\eqref{eq:erodedbounds}. Condition (c) follows from~\eqref{eq:binpoisson}
+and~\eqref{eq:largejmass}.
+Condition (d) follows from \cref{prop:third}, since
+$\sigma<\rho_0<1/3$.
+
+Fix such an $r$. For every $d\in J$ and $c\in[a_*,\beta]$, we have
+$\alpha_d\le a_*\le c\le\beta$. The selected collision classes
+therefore contain templates with Lagrangians $b_d^{(n)}\to c$.
+Set $z_n=Z_r(J,(b_d^{(n)}))$. By~\eqref{eq:profilevalue} and
+\eqref{eq:kappa},
+\begin{equation}\label{eq:profilelimit}
+ |z_n-c\kappa_r(J)|\le\max_{d\in J}|b_d^{(n)}-c|\longrightarrow0,
+\end{equation}
+because the profile probabilities sum to at most one.
+If $c\kappa_r(J)\ge\sigma$, condition (b) and~\eqref{eq:profilelimit}
+give~\eqref{eq:evencondition} for all large $n$.
+Hence \cref{prop:even} gives $z_n\in\Cr$, and closedness gives
+$c\kappa_r(J)\in\Cr$.
+
+Since $a_*\kappa_r(J)\le a_*\le\alpha_\ell<\sigma$, we obtain
+\[
+ [\sigma,\beta\kappa_r(J)]\subseteq\Cr.
+\]
+This interval overlaps the one in (d), since $\rho_0>\sigma$, and
+extends past $v$ by (c). This proves~\eqref{eq:037}.
+All conditions on $r$ involve fixed finite data, independent of $c$
+and of the approximation accuracy.
+\end{proof}
+
+\section{Completion of the proof}\label{sec:completion}
+
+We now use the transfer map to extend the interval to one without changing $r$.
+\begin{proof}[Proof of \cref{thm:main,cor:interval,cor:approximation}]
+By~\eqref{eq:upsilon} and continuity,
+$\Upsilon_r(\Cr)\subseteq\Cr$. Since $\alpha_r\to0$,
+\[
+ \Upsilon_r(\alpha_r)
+  =\left(1+\frac{1-\alpha_r}{r-1}\right)^{-(r-1)}
+       \longrightarrow\frac1e<\frac{37}{100}.
+\]
+Choose $R$ such that \cref{prop:pastbarrier} holds and
+$\Upsilon_r(\alpha_r)<37/100$ for every $r\ge R$.
+
+Fix $r\ge R$, put $v_0=37/100$, and define
+$v_{j+1}=\Upsilon_r(v_j)$. From~\eqref{eq:upsilon},
+\begin{equation}\label{eq:transferderivative}
+ \Upsilon_r(1)=1,\qquad
+ 0<\Upsilon'_r(b)=\left(\frac{r-1}{r-b}\right)^r<1
+       \quad(0\le b<1).
+\end{equation}
+Thus $\Upsilon_r(b)-b$ is strictly decreasing to zero at $b=1$.
+In particular, $b<\Upsilon_r(b)<1$ for $b<1$, so $v_j$ increases
+to a fixed point of $\Upsilon_r$. By~\eqref{eq:transferderivative},
+the only such point is one; hence $v_j\uparrow1$.
+
+If $[\alpha_r,v_j]\subseteq\Cr$, then
+\[
+ \Upsilon_r([\alpha_r,v_j])
+       =[\Upsilon_r(\alpha_r),v_{j+1}]\subseteq\Cr.
+\]
+The two intervals overlap because
+$\Upsilon_r(\alpha_r)<v_0\le v_j$.
+Starting from~\eqref{eq:037}, induction gives
+$[\alpha_r,v_j]\subseteq\Cr$ for every $j$.
+Closedness now gives $[\alpha_r,1]\subseteq\Cr$.
+
+A forbidden single edge has density zero, and the initial gap theorem
+excludes $(0,\alpha_r)$. Therefore $\Cr=\{0\}\cup[\alpha_r,1]$.
+By Pikhurko's closedness theorem~\cite[Proposition~1]{Pikhurko2014}
+and the initial gap theorem,
+\[
+ \Cr\subseteq\Pi_r^{(\infty)}\subseteq\{0\}\cup[\alpha_r,1]=\Cr.
+\]
+This proves~\eqref{eq:main} and~\eqref{eq:fullinterval}.
+The definition of closure gives \cref{cor:approximation}.
+\end{proof}
+
+\subsection*{Order of choices and scope}
+The seed, the finite coefficient classes, the profile set $J$ and the
+probability margins are all chosen before $R$.
+Thus $R$ is independent of the desired density and error tolerance.
+Once $r\ge R$ is fixed, finer Lagrangian approximations only change
+the finite target graphs. For each target value $z$,
+\cref{lem:separation} and~\eqref{eq:separationbounds} give
+\begin{equation}\label{eq:uniformerror}
+ 0\le\pi_r(W_N)-z
+       \le z\left(\frac1{c(r,N)}-1\right)\longrightarrow0.
+\end{equation}
+For a prescribed error, first choose the coefficient approximation,
+then choose $N$ to control~\eqref{eq:uniformerror}.
+Neither these limits nor the iterations of $\Upsilon_r$ change $r$.
+Only finitely many iterations are needed for any target in $[\alpha_r,1)$;
+density one follows by closure.
+
+The same proof works whenever, for some $d\ge3$ and $\eta>0$, a class
+with bounded collision data has Lagrangian closure containing
+$[\alpha_d,(1+\eta)\alpha_d]$. Joins of this class supply the seed
+for the rest of the argument. This is the only role of the particular
+endpoint construction in \cref{thm:main}.
+
+\appendix
+\section{Collision data for the endpoint construction}\label{app:seed}
+
+We verify the collision bound used in \cref{lem:seedinput}.
+The templates in Sections~2.2--2.4 of~\cite{LiLiuMubayi2026}
+use two disjoint sets with variables named $a_i,b_i$.
+To distinguish their vertices, we write $x_i,y_i$ for the classes in
+$X$, keep $a_i,b_i,a'_i,b'_i$ for those in $Y$, and write $z,z_0$
+for the two special vertices denoted there by $d,d_0$.
+
+\Needspace{7\baselineskip}
+Each ten-uniform template has the following disjoint vertex sets:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item nine vertices $t_1,\ldots,t_5,u_1,u_2,z,z_0$;
+\item $X=\{x_i,y_i:i\in\mathbb Z/n\mathbb Z\}$;
+\item four classes $a_i,b_i,a'_i,b'_i$ in $Y$, indexed by the vertices
+of the auxiliary rooted graph in that construction.
+\end{enumerate}
+Give each vertex in (i) its own label and each class in (ii)--(iii)
+one further label. These $9+2+4=15$ labels are distinct.
+
+Define the auxiliary graph $B$ by putting edges $x_iy_i$ and
+$y_ix_{i+1}$ in $X$, and a clique on
+$\{a_i,b_i,a'_i,b'_i\}$ in $Y$ for each $i$.
+There are no other edges, so $\Delta(B)\le\max\{2,3\}=3$.
+Since the label sets are disjoint, any repeated-label pair lies
+entirely in $X$ or entirely in $Y$.
+
+Each base edge consists of all five $t$-vertices, one $u$-vertex,
+one vertex of $Y$, and an edge of one of two three-graphs on
+$X\cup\{z,z_0\}$. The only repeated-label types in these three-graphs
+are $x_iy_iy_j$ and $y_ix_{i+1}x_j$.
+For the repeated pair $y_i,y_j$, the edge $x_iy_i$ is a witness;
+for the repeated pair $x_{i+1},x_j$, the edge $y_ix_{i+1}$ is a witness.
+
+Each added edge consists of $u_1,u_2$, a four-set
+\[
+ Q_j=\{x_{2j-1},y_{2j-1},x_{2j},y_{2j}\}\subseteq X,
+\]
+and a four-edge in $Y$. The edges
+$x_{2j-1}y_{2j-1}$ and $x_{2j}y_{2j}$ witness all repeated pairs in
+$Q_j$. The four-partite types in $Y$ have no repeated labels.
+The remaining types are
+\[
+ a_ib_ib_jb'_\ell,\quad
+ a_ia'_ia'_jb'_\ell,\quad
+ a'_ia_ia_jb_\ell,\quad
+ a'_ib'_ib'_jb_\ell.
+\]
+In each type, a repeated pair has a member joined in $B$ to another
+vertex of that edge in the clique at index $i$.
+Thus \cref{def:bc} holds with $L=15$ and $D=3$, independently of
+the finite prefix and the other construction parameters.
+
+The proof of \cite[Theorem~1.2]{LiLiuMubayi2026} gives
+$[\alpha_{10},(1+\eta)\alpha_{10}]$ as limits of Lagrangians of these
+finite ten-graphs, together with the single-edge endpoint.
+The collision bounds therefore apply to the whole approximating class,
+which proves \cref{lem:seedinput}.
+
+\begin{thebibliography}{9}
+
+\bibitem{AiDingLiuYang2026}
+J. Ai, L. Ding, H. Liu and H. Yang,
+\emph{Tree suspensions and transfer functions for single degree Tur\'an
+spectra}, preprint, arXiv:2607.06518v1, 2026.
+\href{https://arxiv.org/abs/2607.06518}{arXiv:2607.06518}.
+
+\bibitem{BrownSimonovits1984}
+W. G. Brown and M. Simonovits,
+Digraph extremal problems, hypergraph extremal problems, and the densities
+of graph structures, \emph{Discrete Mathematics} \textbf{48} (1984),
+147--162.
+\href{https://doi.org/10.1016/0012-365X(84)90178-X}{doi:10.1016/0012-365X(84)90178-X}.
+
+\bibitem{Erdos1964}
+P. Erd\H{o}s,
+On extremal problems of graphs and generalized graphs,
+\emph{Israel Journal of Mathematics} \textbf{2} (1964), 183--190.
+\href{https://doi.org/10.1007/BF02759942}{doi:10.1007/BF02759942}.
+
+\bibitem{LiLiuMubayi2026}
+H. Li, X. Liu and D. Mubayi,
+\emph{The complete structure of possible Tur\'an densities in large
+uniformities}, manuscript, version of 15 September 2026.
+
+\bibitem{Pikhurko2014}
+O. Pikhurko,
+On possible Tur\'an densities,
+\emph{Israel Journal of Mathematics} \textbf{201} (2014), 415--454.
+\href{https://doi.org/10.1007/s11856-014-0031-5}{doi:10.1007/s11856-014-0031-5}.
+
+\end{thebibliography}
+\end{document}

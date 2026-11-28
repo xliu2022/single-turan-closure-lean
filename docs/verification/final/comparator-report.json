@@ -1,0 +1,38 @@
+{
+  "scope": "Local macOS comparison of exports from the pinned Lean toolchain. The GitHub Actions workflow runs the sandboxed Palomar verifier on Linux.",
+  "run_utc": "2026-11-28T01:48:44+00:00",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+  "source_sha256": {
+    "lean-toolchain": "8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a",
+    "lake-manifest.json": "2cb104cb0ff979fb93cf9e7c7904a34b8b9ab4cbcff5fbb2e1f45f1bf760f67f",
+    "Challenge.lean": "3408dd1b62a2f7e70a5929ad2e0804799a427641fc9d4dfb160558eb53809238",
+    "Solution.lean": "4656d24a777852749ed856c79d5fef4312ed24008bce61171a5b73e9466f7792",
+    "comparator.json": "f2eefa7f59fa5275601f34bd3ef0d4232bf73afb73ce51737ee2ab69d377a2a7"
+  },
+  "exports": {
+    "Challenge": {
+      "bytes": 34771090,
+      "sha256": "d451450459a48dde0f128627591769ee9ac858604f0f9e4eb0f0e8f6cbd998dd"
+    },
+    "Solution": {
+      "bytes": 356900629,
+      "sha256": "f2b5e2da43af0d25d00e0e8f7630b2dcbcfde6473e00651726a7980d30f7c4de"
+    }
+  },
+  "theorems": [
+    "SingleTuran.Registry.closure_single_eq_family",
+    "SingleTuran.Registry.full_interval_corollary",
+    "SingleTuran.Registry.approximation_corollary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "command": "lake comparator --inadvisably-no-sandbox --config comparator.json --challenge-from-export Challenge.ndjson --solution-from-export Solution.ndjson",
+  "bubblewrap": false,
+  "nanoDa": "accepted",
+  "lean_kernel": "accepted",
+  "exit_code": 0
+}

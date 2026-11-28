@@ -1,0 +1,215 @@
+{
+  "source_project": "/workspace/scratch/d75b1488fec8/single-spectrum-lean",
+  "snapshot_utc": "2026-11-27T06:51:18.643431+00:00",
+  "roots": [
+    "SingleSpectrum.Turan.DensityBridge",
+    "SingleSpectrum.Turan.ProductCriterion",
+    "SingleSpectrum.Combinatorics.Rectangle"
+  ],
+  "source_toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "source_lakefile_sha256": "a3022d25e8018a3d50aaba42894d3f04d2e462103d6e032688ee45b4894b780e",
+  "files": [
+    {
+      "module": "SingleSpectrum.Analysis.FiniteBox",
+      "path": "SingleSpectrum/Analysis/FiniteBox.lean",
+      "sha256": "739c006c51895702f4eda89da68a48660e7efe2ad4177857690e82e429bf7fac",
+      "size_bytes": 7908,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Analysis/FiniteBox.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Analysis.FiniteCollision",
+      "path": "SingleSpectrum/Analysis/FiniteCollision.lean",
+      "sha256": "ad7a2c37d286f96874c199c4ec57b0bfa820791d9e8b9bc540ec9a387fbe1967",
+      "size_bytes": 5990,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Analysis/FiniteCollision.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Analysis.Simplex",
+      "path": "SingleSpectrum/Analysis/Simplex.lean",
+      "sha256": "e79d685c233ebe2588839c4e0f33d551ab4661b88eaa14bc59dea6acc35531bc",
+      "size_bytes": 4450,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Analysis/Simplex.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Combinatorics.Rectangle",
+      "path": "SingleSpectrum/Combinatorics/Rectangle.lean",
+      "sha256": "24fbad6e60d5cfc461a4a6288dbe3e7a80686b9abe30b88bc5823288ddda123e",
+      "size_bytes": 2586,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Combinatorics/Rectangle.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.CommonTactics",
+      "path": "SingleSpectrum/CommonTactics.lean",
+      "sha256": "559340830a7b26a0ec71e88370aa3a27b63511f424f873384789f395362ad724",
+      "size_bytes": 1078,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/CommonTactics.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Basic",
+      "path": "SingleSpectrum/Hypergraph/Basic.lean",
+      "sha256": "1041b7ceeca3a2968623159c580278771474cc8c1d9bf3d055a7746e47390cd8",
+      "size_bytes": 10566,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Hypergraph/Basic.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Blowup",
+      "path": "SingleSpectrum/Hypergraph/Blowup.lean",
+      "sha256": "23c4d7e165fe16aea73c6f577c2c5f6bb0c78052865fc547f2c1f33ca2d75f0e",
+      "size_bytes": 2676,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Hypergraph/Blowup.lean",
+      "copied_verbatim": false,
+      "original_sha256": "5db2c83264c211ad5d4bfc73789f18fd1ec56066ef1e609691b42b7b79c6926d",
+      "local_changes": [
+        "Added explicit Mathlib.Data.Fintype.Prod import required by a clean source rebuild; mathematical definitions and proofs unchanged."
+      ]
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.DenseProduct",
+      "path": "SingleSpectrum/Hypergraph/DenseProduct.lean",
+      "sha256": "ead10a77c4c8437d34f6900549ab630515967b734404b18dbed9e33532b3d13a",
+      "size_bytes": 2599,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Hypergraph/DenseProduct.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Hypergraph.Product",
+      "path": "SingleSpectrum/Hypergraph/Product.lean",
+      "sha256": "4d96cf11c009cf9c864d0498982020828762563d1a907e1aa016b1d36afef034",
+      "size_bytes": 6914,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Hypergraph/Product.lean",
+      "copied_verbatim": false,
+      "original_sha256": "2ec7a774dcfebc0b505f21326f8fa0e65b60f75e46c9047e4629c56840c6f460",
+      "local_changes": [
+        "Added an explicit standard-library import required by the clean source rebuild; mathematical definitions and proof steps unchanged."
+      ]
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Basic",
+      "path": "SingleSpectrum/Lagrangian/Basic.lean",
+      "sha256": "ebb96d5a55a93c15704f3eca78a048993d0adc3bdd8ab1a14e1832e312424d2a",
+      "size_bytes": 16824,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Lagrangian/Basic.lean",
+      "copied_verbatim": false,
+      "original_sha256": "89d3ac28423738c1677fc2e1e9e9b1bc1faf3054545082f02358c4537b2bc0ea",
+      "local_changes": [
+        "Added an explicit standard-library import required by the clean source rebuild; mathematical definitions and proof steps unchanged."
+      ]
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.DenseProduct",
+      "path": "SingleSpectrum/Lagrangian/DenseProduct.lean",
+      "sha256": "6d20a8e18444613066020c4cbc3cfdade237709b987062a2b9cc41e9ad32aae5",
+      "size_bytes": 2048,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Lagrangian/DenseProduct.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Sampling",
+      "path": "SingleSpectrum/Lagrangian/Sampling.lean",
+      "sha256": "4b93d568353366254ac17f540c5d677b73772c8631e7c8e9cd380b69c9569695",
+      "size_bytes": 15668,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Lagrangian/Sampling.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Lagrangian.Support",
+      "path": "SingleSpectrum/Lagrangian/Support.lean",
+      "sha256": "a1f153355e9c4565812cff493768a89ff50a6934f52abf5131ca763f8e542d47",
+      "size_bytes": 16594,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Lagrangian/Support.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.AsymptoticNormalization",
+      "path": "SingleSpectrum/Turan/AsymptoticNormalization.lean",
+      "sha256": "17f93523a8c93106aa1497fe3bcb270f59440298df706bba59694729035ea016",
+      "size_bytes": 2511,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/AsymptoticNormalization.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.Basic",
+      "path": "SingleSpectrum/Turan/Basic.lean",
+      "sha256": "6eb2b2135450b0fb44aa2556ecc1f275c89ee72fc537b7feb1fe848c4b9d813f",
+      "size_bytes": 15052,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/Basic.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.Classes",
+      "path": "SingleSpectrum/Turan/Classes.lean",
+      "sha256": "5e1d1ea84abefe652b4bf7d0ff9a39410189817ae9c7a0e836c6c90f92a36716",
+      "size_bytes": 1838,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/Classes.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.DensityBridge",
+      "path": "SingleSpectrum/Turan/DensityBridge.lean",
+      "sha256": "bf7c3dccdd9ac6d755a3901df67dd4f774d42e4f9f439309afc239580ad34687",
+      "size_bytes": 4443,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/DensityBridge.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.HomDensity",
+      "path": "SingleSpectrum/Turan/HomDensity.lean",
+      "sha256": "9acaffe931a2d451cb40d436aec914b1c856709b595ea8b961af8a44a771b093",
+      "size_bytes": 5444,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/HomDensity.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.HomSampling",
+      "path": "SingleSpectrum/Turan/HomSampling.lean",
+      "sha256": "4a1d4f456b5b429a74828c0beda2e21c041c190e11cbb3a99170dda2241a06f4",
+      "size_bytes": 7626,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/HomSampling.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.LagrangianLowerBound",
+      "path": "SingleSpectrum/Turan/LagrangianLowerBound.lean",
+      "sha256": "2c0efaf8007181b26f23de083ef147d577816c4f312fd52a9a4bb7e97c7b6427",
+      "size_bytes": 4576,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/LagrangianLowerBound.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.ProductCriterion",
+      "path": "SingleSpectrum/Turan/ProductCriterion.lean",
+      "sha256": "ab37f9a6cc659c404acff75d72906db01174240e92b380792f4c5b54939d8fb2",
+      "size_bytes": 4446,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/ProductCriterion.lean",
+      "copied_verbatim": true
+    },
+    {
+      "module": "SingleSpectrum.Turan.Spectrum",
+      "path": "SingleSpectrum/Turan/Spectrum.lean",
+      "sha256": "9859bac09e9f5aa5b134d1f5177a96614c14ed1de7b3d71f42c73780afa70d33",
+      "size_bytes": 2197,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/SingleSpectrum/Turan/Spectrum.lean",
+      "copied_verbatim": true
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "size_bytes": 11357,
+      "source_path": "/workspace/scratch/d75b1488fec8/single-spectrum-lean/LICENSE",
+      "copied_verbatim": true
+    }
+  ],
+  "notes": [
+    "This is the historical reuse record before the Palomar module migration. The current source hashes are in docs/verification/final/build-report.json.",
+    "Only the transitive import closure of the three listed roots was copied.",
+    "Original copyright, license, namespaces, and code retained.",
+    "Source project was read only and was not modified.",
+    "No certificate modules, unfinished analytic wrapper, or unrelated constructions copied."
+  ]
+}

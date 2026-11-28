@@ -1,0 +1,32 @@
+{
+  "validated_at_utc": "2026-11-27T08:39:06.326543+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 18,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "All six current source snapshots compiled against development project objects. Parent owns independent fresh-source rebuild.",
+  "mathematical_scope": "Li--Liu--Mubayi Lemma 2.1(3): literal 15m-vertex caterpillar, degree at most16, positive definiteness of actual shifted adjacency matrix, exact finite continued-fraction root inverse, positive/geometrically bounded spine root column, exact leaf and isolate entries, and four isolated reserve indices.",
+  "explicit_hypotheses": [
+    "s in [99/20,101/20]",
+    "m>0 for root-indexed assertions"
+  ],
+  "not_assumed": [
+    "Positive definiteness",
+    "Root resolvent formula",
+    "Entrywise nonnegativity of inverse root column",
+    "EndpointSeed"
+  ],
+  "sha256": {
+    "SingleTuran/EndpointBlockMatrices.lean": "0984703772d54d58049b45cae96c5810639ff0d9fdc3eb8852758e4af089edf1",
+    "SingleTuran/EndpointSpineMatrix.lean": "fc3c81dcd2d08ac8b5f9b0c18bf8673c70836be49c12b4ce8c6829de9bb6391f",
+    "SingleTuran/EndpointCaterpillar.lean": "5d1c409327421db039455e1627f93c809cf31a9fd8b68f7b852298786b4fba54",
+    "SingleTuran/EndpointResolvent.lean": "de7109530022d2678c87fd16189e465ae616c8c170af7f1f719d199c1a16e8f1",
+    "SingleTuran/EndpointRootColumn.lean": "928493102b1f1d66387eb8b35416c6ea738549cf451ccadd099d1c95e56a427c",
+    "SingleTuran/EndpointReserves.lean": "258302cc81d184f451417194e2310088ba9be3205fa7d8278dcaed0157351b6f"
+  }
+}

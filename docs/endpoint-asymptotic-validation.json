@@ -1,0 +1,31 @@
+{
+  "validated_at_utc": "2026-11-27T09:18:26.999619+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 14,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Current source snapshots compiled against development objects; parent owns independent fresh-source rebuild.",
+  "mathematical_scope": "Proposition 2.5 scalar assembly: positive lower loss coefficient, exact Cauchy rescaling and constants, coarse feedback Delta<=65*q/n^5, refined coordinate/product tolerances, and final error q/(4000*n^5).",
+  "explicit_hypotheses": [
+    "Mass identities and the proved small-eta range",
+    "Actual polynomial value/test bounds are supplied as theorem hypotheses",
+    "q>=10^9 and n>=2q for final numeric margins",
+    "Cyclic auxiliary weighting and coarse small-deficit condition for actual coordinate refinement"
+  ],
+  "not_assumed": [
+    "Refined deficit bound",
+    "Uniform product tolerance",
+    "Final asymptotic error",
+    "EndpointSeed"
+  ],
+  "sha256": {
+    "SingleTuran/EndpointAsymptoticScalars.lean": "8a93a184d4b4e71b1699785d942afeaf3d3371dc27936f8d22411c5ddeba3b6f",
+    "SingleTuran/EndpointDeficitRefinement.lean": "11b58016e4b2e5a31424266b8bd26ef762d93781e29757b43184d9ab8e108f39",
+    "SingleTuran/EndpointCoordinateRefinement.lean": "1dc9008d988db0351972a0a4237156e158da6536965f5c127738c444a57becac"
+  }
+}

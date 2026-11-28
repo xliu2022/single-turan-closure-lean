@@ -1,0 +1,54 @@
+{
+  "complete_formalization": true,
+  "unconditional_main_theorem_present": true,
+  "main_theorem": "SingleTuran.main_theorem",
+  "exact_target": "SingleTuran.MainTheoremStatement",
+  "corollaries": [
+    "SingleTuran.closure_single_eq_family",
+    "SingleTuran.full_interval_corollary",
+    "SingleTuran.approximation_corollary"
+  ],
+  "final_verification": {
+    "report": "docs/verification/final/build-report.json",
+    "run_utc": "20261128T014820Z",
+    "clean_source_build": "passed",
+    "rebuilt_modules": 188,
+    "audited_project_declarations": 3868,
+    "all_modules_reachable_from_public_import": true,
+    "source_hashes_unchanged": true,
+    "exact_main_type_checked": true,
+    "runtime_pins_passed": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "aggregate_coverage": "SingleTuran reaches every library module. Solution imports the manuscript result independently of Challenge."
+  },
+  "proved_inputs": {
+    "EndpointSeed": {
+      "theorem": "SingleTuran.Endpoint.endpoint_seed",
+      "unconditional": true,
+      "source": "Actual finite ten-uniform construction, using the supplied Li-Liu-Mubayi endpoint manuscript."
+    },
+    "OrdinaryTransfer": {
+      "theorem": "SingleTuran.ordinary_transfer",
+      "unconditional": true,
+      "source": "Independent explicit finite-tree construction and matching ordinary density bounds; no unavailable external proof is assumed."
+    }
+  },
+  "outstanding_inputs": {},
+  "scope": "Main theorem, explicit interval corollary, approximation corollary, and every project dependency needed for these results. The sufficiently-large-uniformity threshold is existential as in the manuscript.",
+  "palomar": {
+    "challenge": "Challenge.lean",
+    "solution": "Solution.lean",
+    "configuration": "comparator.json",
+    "metadata": "formalization.yaml",
+    "compared_declarations": [
+      "SingleTuran.Registry.closure_single_eq_family",
+      "SingleTuran.Registry.full_interval_corollary",
+      "SingleTuran.Registry.approximation_corollary"
+    ],
+    "local_comparator_report": "docs/verification/final/comparator-report.json"
+  }
+}

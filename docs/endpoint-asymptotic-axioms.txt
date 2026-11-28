@@ -1,0 +1,18 @@
+'SingleTuran.Endpoint.localization_uv_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_min_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localizationLoss_gt_from_added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.cauchy_radical_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_leading_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_coarse_cauchy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_refined_cauchy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_coarse_value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_refined_value_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.coarse_deficit_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.refined_asymptotic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.refined_relative_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.refined_coordinate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.AuxWeights.refined_pairProduct_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

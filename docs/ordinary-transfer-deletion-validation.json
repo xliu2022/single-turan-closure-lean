@@ -1,0 +1,17 @@
+{
+  "source": "SingleTuran/OrdinaryTransferDeletion.lean",
+  "sha256": "e9cd0aa71701f1ffe140c72b3563e899acc1da782199cf35042923932a30809b",
+  "compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audit_source": "audit/OrdinaryTransferDeletion.lean",
+  "audit_output": "docs/ordinary-transfer-deletion-axioms.txt",
+  "milestones": 10,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "statement": "For r≥2 and b∈[0,1], a vertex deletion of Lagrangian at most b forces the original Lagrangian to be at most upsilon r b. Strict contraposition uses actual subtype deletion. Every nonempty finite ambient graph has a two-covered restriction of equal Lagrangian with strictly positive optimal probability weights.",
+  "proof_inputs": "Two-layer count-profile polynomial bound, proved theta optimizer, and the explicit minimum-support weight-merging argument.",
+  "scope": "Development object and named-declaration audit; parent runs final isolated source dependency verification."
+}

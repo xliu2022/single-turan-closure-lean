@@ -1,0 +1,23 @@
+{
+  "new_file": "SingleTuran/FamilyDensity.lean",
+  "adapted_sources": [
+    {
+      "path": "SingleSpectrum/Turan/Basic.lean",
+      "sha256": "6eb2b2135450b0fb44aa2556ecc1f275c89ee72fc537b7feb1fe848c4b9d813f",
+      "adaptation": "Generalized the ordinary injective-copy extremal and sampling arguments from a single forbidden graph to arbitrary sets of finite forbidden graphs."
+    },
+    {
+      "path": "SingleSpectrum/Turan/AsymptoticNormalization.lean",
+      "sha256": "17f93523a8c93106aa1497fe3bcb270f59440298df706bba59694729035ea016",
+      "adaptation": "Generalized the ordinary injective-copy extremal and sampling arguments from a single forbidden graph to arbitrary sets of finite forbidden graphs."
+    },
+    {
+      "path": "SingleSpectrum/Turan/LagrangianLowerBound.lean",
+      "sha256": "2c0efaf8007181b26f23de083ef147d577816c4f312fd52a9a4bb7e97c7b6427",
+      "adaptation": "Generalized the ordinary injective-copy extremal and sampling arguments from a single forbidden graph to arbitrary sets of finite forbidden graphs."
+    }
+  ],
+  "not_verbatim_copy": true,
+  "copyright_and_authorship": "Xizhi Liu, Apache-2.0",
+  "definition_note": "Family.turanDensity is defined using ordinary injective-copy extremal numbers; its convergence is proved independently of threshold-family realization."
+}

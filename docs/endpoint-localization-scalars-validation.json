@@ -1,0 +1,29 @@
+{
+  "validated_at_utc": "2026-11-27T09:12:30.758548+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 7,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Current source snapshot compiled against development objects; parent owns independent fresh-source rebuild.",
+  "mathematical_scope": "Scalar assembly of Claim 2.7: factored added-term estimate, Delta and eta less than 288*q/n^4, stronger added term less than 144*q/n^4, and exclusion of the large-deficit case.",
+  "explicit_hypotheses": [
+    "eta in [0,1/1000]",
+    "Mass identities S=3+eta, Y=1+3*eta, u+v=1+eta",
+    "u,v,n positive; q,Delta nonnegative",
+    "Actual polynomial base/added bounds are supplied as theorem hypotheses",
+    "base+added>1 and eta=added/(base+added) for quantitative localization"
+  ],
+  "not_assumed": [
+    "Factored estimate",
+    "Quantitative localization",
+    "EndpointSeed"
+  ],
+  "sha256": {
+    "SingleTuran/EndpointLocalizationScalars.lean": "301ec3cf19cc97247d778bc3ba33784d6596a3accd0049ef691a000d6e0aee1f"
+  }
+}

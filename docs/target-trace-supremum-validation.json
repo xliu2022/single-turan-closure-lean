@@ -1,0 +1,49 @@
+{
+  "development_compilation": {
+    "toolchain": "Lean 4.35.0-rc2",
+    "exit_code": 0,
+    "note": "Checked against the development dependency objects. The independent clean-source rebuild is tracked separately by the root verifier."
+  },
+  "sources": [
+    {
+      "path": "SingleTuran/TwoPartTargets.lean",
+      "sha256": "5f7066a2431abd3b48bb77bf6e775dfa95da3fe61bb4d0f8befe4e6c51c5d265"
+    },
+    {
+      "path": "SingleTuran/TraceTransport.lean",
+      "sha256": "636ab8edc96a814d835f0da17f0a9af80759e88e7553a89589697dbef80f5268"
+    },
+    {
+      "path": "SingleTuran/TargetTrace.lean",
+      "sha256": "e51522f5ec00e1bdd58ba1b225bb6404b766483027bf58a7df19a9b219222593"
+    },
+    {
+      "path": "SingleTuran/ProductWeights.lean",
+      "sha256": "a4bc3d27b89c4fc08795a77e3ea49fac7de6d6c5af23c31298ddba65cc85c1dc"
+    },
+    {
+      "path": "SingleTuran/SumJoins.lean",
+      "sha256": "80bce5fe6ee7c44b6af922cb177ca345d1d686f54a42e04f200e0f97396f1af7"
+    },
+    {
+      "path": "SingleTuran/TargetSupremum.lean",
+      "sha256": "c7b76d729d9b21758cdfe3d27d19ac07e65291eb51012ab8b4f29e815f4b146c"
+    }
+  ],
+  "audit": {
+    "source": "audit/TargetTraceSupremum.lean",
+    "output": "docs/target-trace-supremum-axioms.txt",
+    "exit_code": 0,
+    "declarations": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "results": [
+    "Actual finite two-part targets and their profile upper bound",
+    "Lemma 5.2 from explicit diagonal trace homomorphisms and proved bounded-collision cancellation",
+    "Lemma 5.1 from independent optimal marginals and convergence of exact complete-part correction factors"
+  ]
+}

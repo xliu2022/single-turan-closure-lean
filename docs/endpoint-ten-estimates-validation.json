@@ -1,0 +1,33 @@
+{
+  "scope": "Actual finite ten-uniform graph estimates, Proposition 2.5",
+  "source_files": [
+    {
+      "path": "SingleTuran/EndpointTenCaps.lean",
+      "sha256": "ee6056af64240fc35e97c9aa4456754daab5aa615a7b919923f283d0ad1ee574",
+      "compile_exit_code": 0
+    },
+    {
+      "path": "SingleTuran/EndpointTenNormalized.lean",
+      "sha256": "af74169c25359e5ff9e067e94b8555f2dc3a99ff45ca3868faceb5ed639b7b3a",
+      "compile_exit_code": 0
+    },
+    {
+      "path": "SingleTuran/EndpointTenEstimates.lean",
+      "sha256": "481f177ea9791b54e5502c62d9f1950a87cd44ba2ca2a8a904eed1e7ecbccb58",
+      "compile_exit_code": 0
+    }
+  ],
+  "audit": {
+    "path": "audit/EndpointTenEstimates.lean",
+    "output": "docs/endpoint-ten-estimates-axioms.txt",
+    "exit_code": 0,
+    "milestone_count": 14,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verification_scope": "Development compilation plus named-declaration audit. Parent performs isolated clean source rebuild of the full endpoint/main dependency closure.",
+  "mathematical_inputs": "Generic finite graph, genuine maximizer, finite successor pairs, actual normalized core bound, explicit cardinal inequalities, and actual test lower bound; the claimed upper/error estimates are proved."
+}

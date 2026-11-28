@@ -1,0 +1,37 @@
+{
+  "validation": "Each source compiled with pinned Lean 4.35.0-rc2, exit code 0.",
+  "source_files": [
+    {
+      "path": "SingleTuran/JoinPolynomials.lean",
+      "sha256": "2e0ca72b5194005c5cc5f16ad256e8979bcd2f5446b0c8eb6b225eb37c52e837",
+      "bytes": 7631
+    },
+    {
+      "path": "SingleTuran/CountProfiles.lean",
+      "sha256": "5c6a3464d8d10e1191e42ca20495a67320288ce3551d2d3703f7ac484614868f",
+      "bytes": 10067
+    },
+    {
+      "path": "SingleTuran/ZeroTwo.lean",
+      "sha256": "d391a9ee9d30cc4257b9b7e1036f89bb3faef0ce964888371f15957b9fad3a37",
+      "bytes": 5705
+    }
+  ],
+  "audit": {
+    "source": "audit/JoinProfilesZeroTwo.lean",
+    "output": "docs/join-profile-zero-two-axioms.txt",
+    "exit_code": 0,
+    "declarations": 13,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "mathematical_scope": [
+    "Exact disjoint-join polynomial and supported mass bounds",
+    "Actual edge count layers and trace graphs, with polynomial and Lagrangian profile bounds",
+    "Zero-or-two deletion above an explicit pointwise scalar threshold; no proof of eventual threshold bound claimed here"
+  ],
+  "runtime_helper": "scripts/lean_local.py reads only child-opened or child-mapped Lean object files when the Linux loader waits for file pages. This changes no theorem assumptions or Lean proof options."
+}

@@ -1,0 +1,101 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "compile_exit_codes": {
+    "SingleTuran/Separation.lean": 0,
+    "SingleTuran/InitialGap.lean": 0,
+    "SingleTuran/FamilyDensity.lean": 0,
+    "SingleTuran/FamilyDensityRealization.lean": 0
+  },
+  "axiom_audit_file": "audit/SeparationGapFamily.lean",
+  "axiom_audit_exit_code": 0,
+  "axioms": {
+    "SingleTuran.separation_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.separation_mem_closedSpectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.lagrangian_singleEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.single_density_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.closedSingleTuranSpectrum_subset_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.Family.tendsto_turanDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.Family.turanDensity_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.Family.density_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.thresholdFamily_density_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.familyTuranSpectrum_eq_gap_of_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.closure_single_eq_family_of_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SingleTuran.family_density_approximated_by_single_of_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_files": [
+    {
+      "path": "SingleTuran/Separation.lean",
+      "sha256": "b3c61284fdf064a45211b1ce9f29d8d44ef23e70c9ca28ef1bd515b4959ccf02",
+      "lines": 125
+    },
+    {
+      "path": "SingleTuran/InitialGap.lean",
+      "sha256": "5e56e9a462bab775f9832a3b088925274f3073bf2989e9a00791eb002f002dd9",
+      "lines": 152
+    },
+    {
+      "path": "SingleTuran/FamilyDensity.lean",
+      "sha256": "938717e2b6138ef6160833e734865499d36766fc51b1766589ad0b9c7b6a5d52",
+      "lines": 320
+    },
+    {
+      "path": "SingleTuran/FamilyDensityRealization.lean",
+      "sha256": "ca869c93c190551ccdf2828c3f138ff7f4fa096597a796ecfa6b5cb96292de87",
+      "lines": 153
+    }
+  ],
+  "logical_scope": [
+    "Separation, ordinary single/family density foundations, initial gap, and exact single-edge Lagrangian are unconditional.",
+    "thresholdFamily_density_eq has the explicit mathematical approximation-from-below hypothesis.",
+    "The three _of_interval completion results take the actual closed-single-spectrum interval inclusion as an explicit hypothesis; the construction establishing that inclusion is separate and is not assumed to be completed here."
+  ],
+  "build_scope": "Each new module compiled against matching copied foundational development objects. The root project must still run its final source rebuild."
+}

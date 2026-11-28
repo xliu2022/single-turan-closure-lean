@@ -1,0 +1,30 @@
+{
+  "validated_at_utc": "2026-11-27T09:09:17.148372+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 12,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": "Current source snapshots compiled against development objects; parent owns independent fresh-source rebuild.",
+  "mathematical_scope": "Page 14 squared deviation bound, scalar four-product Lipschitz estimate, Cauchy aggregation over injectively selected pair blocks, weighted sum estimate with a free coordinate upper bound, normalized coordinate errors, and actual pair-product relative error.",
+  "explicit_hypotheses": [
+    "Nonnegative auxiliary weights on a finite nonempty index type",
+    "Cyclic permutation and small-deficit condition for the bound by 10*n*Delta",
+    "S >= 3 and n >= 2 for that bound",
+    "Injective pair selection; adjacency is not required for this Cauchy step",
+    "0 <= w_j <= 1 and sum w_j <= Psi for weighted sums"
+  ],
+  "not_assumed": [
+    "Squared deviation bound",
+    "Cauchy aggregation bound",
+    "EndpointSeed"
+  ],
+  "sha256": {
+    "SingleTuran/EndpointCyclicVariance.lean": "7b151d40bd71bee9a382e38fb901017dbf9decdc9fe34c1ae1366a8ccb6ecb33",
+    "SingleTuran/EndpointProductDeviation.lean": "a0609c2ddbc403d658643ab45110afec9d7873efc205c1c70adaa82810b20077"
+  }
+}

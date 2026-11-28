@@ -1,0 +1,12 @@
+'SingleTuran.vertex_deletion_edge_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.deletion_profile_eq_thetaObjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.lagrangian_le_theta_of_vertex_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.theta_one_eq_upsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.lagrangian_le_upsilon_of_vertex_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.lagrangian_le_upsilon_of_restrict_vertex_deletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingleTuran.vertex_deletion_lagrangian_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.vertex_deletion_nonempty_of_positive_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.vertex_deletion_lagrangian_gt_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.exists_positive_optimal_twoCovered_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]

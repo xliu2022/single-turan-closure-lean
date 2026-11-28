@@ -1,0 +1,16 @@
+'SingleTuran.Endpoint.TenWeights.base_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.base_le_one_sub_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.fourGraph_polynomial_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.added_le_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.added_le_mass_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.added_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.positive_parts_of_value_gt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SingleTuran.Endpoint.TenWeights.normalizedFourValue_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.added_eq_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.value_le_normalized_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.normalizedSeedValues_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.estimates_at_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.TenWeights.Estimates.error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.tenGraph_lagrangian_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]

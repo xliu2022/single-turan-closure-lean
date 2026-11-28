@@ -1,0 +1,7 @@
+'SingleTuran.Endpoint.localizationLoss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localizationLoss_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_scaled_coefficient_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_added_le_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_strong_value_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_bounds_of_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingleTuran.Endpoint.localization_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

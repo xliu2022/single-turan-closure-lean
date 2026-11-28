@@ -1,0 +1,24 @@
+{
+  "validated_at_utc": "2026-11-27T08:19:59.278953+00:00",
+  "lean_version": "4.35.0-rc2",
+  "source_compile_exit_code": 0,
+  "audit_exit_code": 0,
+  "audited_declarations": 12,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Current source snapshots compiled against development project objects; parent independently owns isolated fresh dependency rebuild.",
+  "explicit_hypotheses": {
+    "wide_seed_of_endpoint_seed": "EndpointSeed: existence of eta > 0 with [alpha 10, (1+eta)*alpha 10] contained in bcClosure 10 15 3. This hypothesis is not asserted as an axiom or proved by this module."
+  },
+  "sha256": {
+    "SingleTuran/CollisionRelabel.lean": "906e2b552ebefcaffb85b35110a30bfe5b90c7a65951eded038213e3b97bf966",
+    "SingleTuran/CollisionJoins.lean": "8824d4a9793a7c9ddf46d890cfd5428d7f94edc98c91fb90ad4004c894d74dc2",
+    "SingleTuran/JoinLagrangian.lean": "bde86ca0f6c5263b17722be97a9a10acee668935c5263a83591a77f664a829bf",
+    "SingleTuran/AnchorLagrangian.lean": "edd969d90fd5fc7c11e289652b509c59eae1e14887f98e0a841b413c7a7fd536",
+    "SingleTuran/JoinClosures.lean": "5f770fdd4940972b177f5b735fcf661f103a79c7086ad3e0bdaa8983037a687f",
+    "SingleTuran/SeedWidening.lean": "9899fd48940160e857d8f3e94581bd1072688a623a360a31e4033e8f3c2d9b08"
+  }
+}
